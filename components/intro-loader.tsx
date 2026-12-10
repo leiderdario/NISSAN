@@ -165,7 +165,7 @@ export function IntroLoader({ isSceneReady, onReveal }: { isSceneReady: boolean;
             <Wheel />
           </div>
         </div>
-        <span className="sr-only">Loading</span>
+        <span className="sr-only">Loading · Cargando</span>
       </div>
     </div>
   );

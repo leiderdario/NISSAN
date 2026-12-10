@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { GARAGE_CARS, GARAGE_COLORS } from "@/data/garage";
+import { useT } from "@/lib/lang";
 import { cn } from "@/lib/utils";
 
 const SWIPE = 40; // px
@@ -22,6 +23,7 @@ interface GarageControlsProps {
 export function GarageControls({ model, color, onStep, onColor }: GarageControlsProps) {
   const swipeFrom = useRef<number | null>(null);
   const car = GARAGE_CARS[model];
+  const t = useT();
 
   // Arrow keys work while the hero is on screen and nothing else has focus.
   useEffect(() => {
@@ -36,10 +38,10 @@ export function GarageControls({ model, color, onStep, onColor }: GarageControls
 
   return (
     <>
-      <button type="button" aria-label="Previous model" onClick={() => onStep(-1)} data-cursor="link" className={cn(ARROW, "left-2 sm:left-7")}>
+      <button type="button" aria-label={t("Previous model", "Modelo anterior")} onClick={() => onStep(-1)} data-cursor="link" className={cn(ARROW, "left-2 sm:left-7")}>
         <ChevronLeft size={28} aria-hidden />
       </button>
-      <button type="button" aria-label="Next model" onClick={() => onStep(1)} data-cursor="link" className={cn(ARROW, "right-2 sm:right-7")}>
+      <button type="button" aria-label={t("Next model", "Modelo siguiente")} onClick={() => onStep(1)} data-cursor="link" className={cn(ARROW, "right-2 sm:right-7")}>
         <ChevronRight size={28} aria-hidden />
       </button>
       <div
@@ -56,13 +58,7 @@ export function GarageControls({ model, color, onStep, onColor }: GarageControls
             Nissan {car.name}
           </p>
           <p className="mt-1 hidden text-[13px] text-white/75 lg:block">
-            {car.msrpFrom ? (
-              <>
-                New from <strong className="text-white">${car.msrpFrom.toLocaleString("en-US")}</strong> MSRP
-              </>
-            ) : (
-              <>{car.year} model shown · ask me</>
-            )}
+            {t(`${car.year} model shown · ask me`, `Modelo ${car.year} · pregúntame`)}
           </p>
         </div>
         <div className="flex gap-1.5" aria-hidden>
@@ -71,14 +67,14 @@ export function GarageControls({ model, color, onStep, onColor }: GarageControls
           ))}
         </div>
         <p className="hidden font-display text-[15px] font-semibold uppercase tracking-wide lg:mt-1.5 lg:block">
-          {GARAGE_COLORS[color].name}
+          {t(GARAGE_COLORS[color].name, GARAGE_COLORS[color].es)}
         </p>
         <div className="flex gap-2">
           {GARAGE_COLORS.map((c, i) => (
             <button
               key={c.name}
               type="button"
-              aria-label={c.name}
+              aria-label={t(c.name, c.es)}
               aria-pressed={i === color}
               onClick={() => onColor(i)}
               data-cursor="link"

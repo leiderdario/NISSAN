@@ -1,12 +1,10 @@
 // The cars and colors the visitor can flip through in the hero. Illustrative paint, not a factory chart.
-import { NEW_MODELS } from "./vehicles";
-
 export const GARAGE_COLORS = [
-  { name: "Scarlet Red", paint: "#9e0b18" },
-  { name: "Pearl White", paint: "#e6e8ea" },
-  { name: "Gun Metallic", paint: "#4a5059" },
-  { name: "Ocean Blue", paint: "#12386f" },
-  { name: "Super Black", paint: "#0b0c0e" },
+  { name: "Scarlet Red", es: "Rojo escarlata", paint: "#9e0b18" },
+  { name: "Pearl White", es: "Blanco perla", paint: "#e6e8ea" },
+  { name: "Gun Metallic", es: "Gris metálico", paint: "#4a5059" },
+  { name: "Ocean Blue", es: "Azul océano", paint: "#12386f" },
+  { name: "Super Black", es: "Negro intenso", paint: "#0b0c0e" },
 ];
 
 export interface GarageCar {
@@ -20,21 +18,18 @@ export interface GarageCar {
   body: RegExp;
   /** the file ships without colors, so every part is painted by its material name */
   isUnpainted: boolean;
-  /** only for models whose shape matches the car sold new today */
-  msrpFrom?: number;
   credit: { author: string; url: string };
 }
 
-const msrp = (name: string) => NEW_MODELS.find((m) => m.name === name)?.msrpFrom;
 const sketchfab = (slug: string) => `https://sketchfab.com/3d-models/${slug}`;
 
 export const GARAGE_CARS: GarageCar[] = [
   {
-    name: "Rogue", year: 2022, url: "/models/rogue.glb", yaw: 0, body: /Tricoat/, isUnpainted: true, msrpFrom: msrp("Rogue"),
+    name: "Rogue", year: 2022, url: "/models/rogue.glb", yaw: 0, body: /Tricoat/, isUnpainted: true,
     credit: { author: "tonielpro520", url: sketchfab("2022-nissan-rogue-48fa53c7743745949b9cb518b7b67579") },
   },
   {
-    name: "Frontier", year: 2022, url: "/models/frontier.glb", yaw: 0, body: /Gun_Metallic/, isUnpainted: true, msrpFrom: msrp("Frontier"),
+    name: "Frontier", year: 2022, url: "/models/frontier.glb", yaw: 0, body: /Gun_Metallic/, isUnpainted: true,
     credit: { author: "David_Holiday", url: sketchfab("2022-nissan-frontier-feb34e903db74fc684705ed6fefcd231") },
   },
   {

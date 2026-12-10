@@ -1,7 +1,10 @@
+"use client";
+
 // Holiday dressing for the contact section only (December 2026).
 // To take it down after the season: remove its uses in contact-section.tsx, this file,
 // and the "Christmas" block in globals.css.
 import { Gift } from "lucide-react";
+import { useT } from "@/lib/lang";
 import { cn } from "@/lib/utils";
 
 const FLAKES = 34;
@@ -93,14 +96,15 @@ export function ChristmasTree({ className }: { className?: string }) {
 }
 
 export function HolidayGreeting() {
+  const t = useT();
   return (
     <div className="mb-8 text-center">
       <p className="font-serif text-[clamp(38px,6.5vw,72px)] italic leading-tight text-white [text-shadow:0_0_22px_rgb(255_60_80/0.75)]">
-        Merry Christmas!
+        {t("Merry Christmas!", "¡Feliz Navidad!")}
       </p>
       <p className="mt-1 text-balance text-[15px] font-semibold text-lane">
         <Gift size={18} aria-hidden className="mr-2 inline align-[-3px]" />
-        The best gift this year might have four wheels.
+        {t("The best gift this year might have four wheels.", "El mejor regalo del año puede tener cuatro ruedas.")}
       </p>
     </div>
   );
@@ -108,6 +112,7 @@ export function HolidayGreeting() {
 
 /** A gift tag hanging from a card. */
 export function GiftTag({ className }: { className?: string }) {
+  const t = useT();
   return (
     <p
       className={cn(
@@ -115,9 +120,9 @@ export function GiftTag({ className }: { className?: string }) {
         className
       )}
     >
-      To: You
+      {t("To: You", "Para: ti")}
       <br />
-      From: Santa &amp; me
+      {t("From: Santa & me", "De: Santa y yo")}
     </p>
   );
 }

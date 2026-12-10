@@ -1,6 +1,9 @@
+"use client";
+
 import Image from "next/image";
 import { CONSULTANT } from "@/config/consultant";
-import { SITE } from "@/lib/site";
+import { useT } from "@/lib/lang";
+import { ROLE, SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export function Avatar({ size, className }: { size: number; className?: string }) {
@@ -32,10 +35,11 @@ export function Avatar({ size, className }: { size: number; className?: string }
 }
 
 export function ConsultantCard() {
+  const t = useT();
   return (
     // The hero's road carries on here: same asphalt, the double yellow line running down the middle.
     <section
-      aria-label="Your sales consultant"
+      aria-label={t("Your sales consultant", "Tu asesor de ventas")}
       className="relative border-b-4 border-white/85 bg-asphalt pb-14 pt-16 text-white [background-image:linear-gradient(var(--color-asphalt),rgb(29_30_32/0.86)_140px),url(/textures/asphalt-color.jpg)] [background-size:auto,380px]"
     >
       <div aria-hidden className="absolute inset-x-0 top-0 flex h-full justify-center gap-2.5 [mask-image:linear-gradient(transparent_8%,#000_45%,#000_70%,transparent)]">
@@ -50,12 +54,12 @@ export function ConsultantCard() {
           <div className="flex-1">
             <h2 className="text-[34px]">{CONSULTANT.name}</h2>
             <p className="mt-1 text-[15px] text-white/70">
-              {SITE.role} at {SITE.dealer}
+              {t(...ROLE)} {t("at", "en")} {SITE.dealer}
             </p>
             <p className="mt-3 text-[15px]">
-              <strong>{CONSULTANT.yearsExperience}+ years</strong> of experience
+              {t("English & Spanish", "Inglés y español")}
               <span className="text-white/50"> · </span>
-              {CONSULTANT.languages.join(" & ")}
+              {t("VIP appointments & personalized videos", "Citas VIP y videos personalizados")}
             </p>
           </div>
         </div>

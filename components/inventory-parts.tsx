@@ -1,16 +1,13 @@
 // Small pieces shared by the new and used car lists.
-import { MessageCircle } from "lucide-react";
+import { ExternalLink, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { FINANCING } from "@/config/consultant";
 import { whatsappUrl } from "@/lib/site";
 
-export const PAYMENT_NOTE = `*Estimated payment with ${FINANCING.downPaymentPct}% down, ${FINANCING.apr}% APR for ${FINANCING.months} months, before taxes and fees. This is only an estimate, not an offer; subject to credit approval.`;
+const CARD_BUTTON = "mt-3 h-auto min-h-11 w-full rounded-full border-text-muted bg-bg py-2 text-center text-[14px] normal-case tracking-normal whitespace-normal";
 
-export const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
-
-export function AskButton({ message, label = "Ask about this one" }: { message: string; label?: string }) {
+export function AskButton({ message, label }: { message: string; label: string }) {
   return (
-    <Button asChild variant="line" size="sm" className="mt-4 min-h-11 w-full rounded-full border-text-muted bg-bg text-[14px] normal-case tracking-normal">
+    <Button asChild variant="line" size="sm" className={CARD_BUTTON}>
       <a href={whatsappUrl(message)} target="_blank" rel="noopener noreferrer" data-cursor="link">
         <MessageCircle size={16} />
         {label}
@@ -19,9 +16,19 @@ export function AskButton({ message, label = "Ask about this one" }: { message: 
   );
 }
 
-export function Disclaimer({ children }: { children: string }) {
-  return <p className="mt-6 text-[13px] leading-relaxed text-text-muted">{children}</p>;
+/** A link out to the dealership's own site, where prices live. */
+export function DealerLink({ href, label, className = CARD_BUTTON }: { href: string; label: string; className?: string }) {
+  return (
+    <Button asChild variant="line" size="sm" className={className}>
+      <a href={href} target="_blank" rel="noopener noreferrer" data-cursor="link">
+        <ExternalLink size={16} />
+        {label}
+      </a>
+    </Button>
+  );
 }
+
+export const SECTION_LINK = "mx-auto mt-10 flex h-auto min-h-12 w-fit max-w-full rounded-full px-7 py-2 text-center whitespace-normal";
 
 export function SectionHeading({ eyebrow, title, children }: { eyebrow: string; title: string; children: string }) {
   return (

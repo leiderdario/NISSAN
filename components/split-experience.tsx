@@ -5,18 +5,25 @@ import { AnimatePresence, motion } from "motion/react";
 import { Car, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
 import { NewInventory } from "@/components/inventory-grid";
 import { UsedInventory } from "@/components/used-inventory";
+import { useT, type Text } from "@/lib/lang";
 import { cn } from "@/lib/utils";
 
 type Panel = "new" | "used";
 
+const LABELS: Record<Panel, Text> = {
+  new: ["New Cars", "Autos nuevos"],
+  used: ["Used Cars", "Seminuevos"],
+};
+
 const PANELS = [
-  { id: "new", label: "New Cars", icon: Sparkles },
-  { id: "used", label: "Used Cars", icon: Car },
+  { id: "new", icon: Sparkles },
+  { id: "used", icon: Car },
 ] as const;
 
 export function SplitExperience() {
   const [active, setActive] = useState<Panel>("new");
   const containerRef = useRef<HTMLDivElement>(null);
+  const t = useT();
 
   function switchPanel(panel: Panel) {
     setActive(panel);
@@ -57,7 +64,7 @@ export function SplitExperience() {
       <div className="sticky top-[var(--nav-h)] z-40 border-b border-white/10 bg-asphalt/95 px-4 py-3 backdrop-blur-md">
         <div className="wrap flex justify-center">
           <div className="inline-flex items-center rounded-full border border-white/15 bg-asphalt-2 p-1">
-            {PANELS.map(({ id, label, icon: Icon }) => (
+            {PANELS.map(({ id, icon: Icon }) => (
               <button
                 key={id}
                 onClick={() => switchPanel(id)}
@@ -68,7 +75,7 @@ export function SplitExperience() {
                 )}
               >
                 <Icon size={15} />
-                {label}
+                {t(...LABELS[id])}
                 {active === id && (
                   <motion.div
                     layoutId="active-pill-bg"
@@ -97,6 +104,7 @@ interface SideSwitchProps {
 /** The extra button on the side while browsing cars: "Used Cars" waits on the right, "New Cars" on the left. */
 function SideSwitch({ active, container, onSwitch }: SideSwitchProps) {
   const [isBrowsing, setBrowsing] = useState(false);
+  const t = useT();
 
   useEffect(() => {
     if (!container.current) return;
@@ -105,7 +113,7 @@ function SideSwitch({ active, container, onSwitch }: SideSwitchProps) {
     return () => observer.disconnect();
   }, [container]);
 
-  const target = active === "new" ? ({ id: "used", label: "Used Cars", Arrow: ChevronRight } as const) : ({ id: "new", label: "New Cars", Arrow: ChevronLeft } as const);
+  const target = active === "new" ? ({ id: "used", Arrow: ChevronRight } as const) : ({ id: "new", Arrow: ChevronLeft } as const);
   const isRight = target.id === "used";
 
   return (
@@ -127,7 +135,7 @@ function SideSwitch({ active, container, onSwitch }: SideSwitchProps) {
             isRight ? "right-[86px] min-[1328px]:right-0 min-[1328px]:rounded-l-xl min-[1328px]:rounded-r-none min-[1328px]:border-r-0" : "left-9 flex-row-reverse min-[1328px]:left-0 min-[1328px]:rounded-l-none min-[1328px]:rounded-r-xl min-[1328px]:border-l-0"
           )}
         >
-          <span className="min-[1328px]:rotate-180 min-[1328px]:[writing-mode:vertical-rl]">{target.label}</span>
+          <span className="min-[1328px]:rotate-180 min-[1328px]:[writing-mode:vertical-rl]">{t(...LABELS[target.id])}</span>
           <target.Arrow size={20} aria-hidden />
         </motion.button>
       )}

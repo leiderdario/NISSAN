@@ -4,33 +4,39 @@ import { Component, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, 
 import { KeyRound } from "lucide-react";
 import { Group, MathUtils, Object3D, Vector3, type DirectionalLight, type MeshPhysicalMaterial, type PerspectiveCamera } from "three";
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
+import { useT } from "@/lib/lang";
 import { ContactShadows, Environment, Lightformer, OrbitControls, useGLTF } from "@react-three/drei";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import { Road } from "@/components/road";
 import { Scenery } from "@/components/scenery";
 import { useCarPress, useWobble } from "@/components/car-reactions";
-import { ShatteredGlass } from "@/components/shattered-glass";
+import { BrakeEffects, type BrakeState } from "@/components/brake-effects";
 import { GarageControls } from "@/components/garage-controls";
 import { useGarageSwap } from "@/components/garage-swap";
 import { CAR_LENGTH, DRL_INTENSITY, GarageModel } from "@/components/garage-car";
 import { GARAGE_CARS } from "@/data/garage";
 import { registerPress } from "@/lib/alarm-trigger";
-import type { Impact } from "@/lib/shatter";
+import { brakeDrive } from "@/lib/brake-drive";
 import { chirp, startAlarm } from "@/lib/car-sounds";
 
-// Intro: the car drives straight at the viewer from deep in the scene, then brakes facing them.
+// Intro: the car races straight at the viewer from deep in the scene and stops hard right in front of them.
 const INTRO_DELAY = 0.35; // seconds after the loader starts lifting: the car launches mid-fade
 const INTRO_DRIVE = 2.6; // seconds
 const START_DEPTH = 38; // how far back the car starts
 const START_FOV = 40; // a wider lens at the start makes the approach feel faster
 const FINAL_FOV = 32;
-const SETTLE = 0.7; // seconds of nose dip after it "brakes"
-const SETTLE_DIP = 0.03; // radians
+const BRAKE_SHARE = 0.35; // share of the drive spent braking
+const BRAKE_DIP = 0.045; // radians the nose dives under braking
+const SETTLE = 0.9; // seconds the body takes to spring back level once stopped
+const SPRING = 11; // radians per second of that rebound
+const SPRING_DAMPING = 4.5;
+const SHAKE = 0.05; // the camera jolts this much when the car stops
+const SHAKE_TIME = 0.45; // seconds
 const BUMP_HEIGHT = 0.012; // suspension bounce while rolling, in car-length units
 const BUMP_ROLL = 0.005; // radians of side-to-side sway while rolling
 const MAX_SPEED_BLUR = 2; // px of motion blur at top speed
 const LIGHTS_ON = 0.25; // share of the drive the daytime lights take to come on
-const SHADOW_FROM = 0.8; // share of the drive after which the floor shadow shows
+const SHADOW_FROM = 0.9; // share of the distance after which the floor shadow shows
 
 // Framing, as shares of the screen: the car stands on the road with its base this far down.
 // Mirrored in landscape.tsx (--horizon): change both together.
@@ -42,29 +48,16 @@ const MAX_DRAG = 0.6; // radians the visitor can orbit to each side
 const TOP_VIEW = 0.25; // radians from straight above: dragging up shows the roof
 const TOP_ZOOM = 0.9; // the camera backs off this much more as it rises, so the whole car fits from above
 const ALARM_MAX = 30000; // ms; the alarm switches itself off so it never becomes a chore
-const GLASS_DEPTH = 1.5; // the car breaks the screen when its position gets this close to its stop
-const HOLE = 1.1; // the hole in the glass, as a share of the car's half-diagonal: cracks stay off the car
-// The framing sizes the car at its front bumper; its roof sits further back, so it looks this much smaller.
-const APPARENT = 0.6;
-
 const SUN: [number, number, number] = [4, 11, 5];
 const HAZE = "#8e8665"; // dusty desert air: the road melts into this at the horizon, matching the photo's valley floor
 // The Rogue's size once scaled. Every model is framed with it, so the camera never moves between cars.
 const CAR_SIZE = { width: 2.26, height: 1.87 };
 
-const easeOutQuart = (t: number) => 1 - (1 - t) ** 4;
+const FULL_SPEED = START_DEPTH / (INTRO_DRIVE * (1 - BRAKE_SHARE / 2)); // road units per second
 
 /** The car's share of the screen height. */
 function carShare(car: { width: number; height: number }, width: number, height: number) {
   return Math.min(CAR_SCREEN_HEIGHT, (CAR_SCREEN_WIDTH * (width / height) * car.height) / car.width);
-}
-
-/** Where the parked car sits on a screen of this size, as the impact on the glass. */
-function locateImpact(width: number, height: number): Impact {
-  const share = carShare(CAR_SIZE, width, height);
-  const carHeight = APPARENT * share * height;
-  const carWidth = (carHeight * CAR_SIZE.width) / CAR_SIZE.height;
-  return { x: width / 2, y: (CAR_BOTTOM - share / 2) * height, hole: HOLE * Math.hypot(carWidth / 2, carHeight / 2) };
 }
 
 /** Puts the camera at a low height looking level down the lane, with the horizon placed on screen. */
@@ -116,14 +109,14 @@ interface CarProps {
   isStarted: boolean;
   isAlarmOn: boolean;
   onPress: () => void;
-  /** the car has reached the screen and breaks it */
-  onImpact: () => void;
+  /** the car has stopped in front of the viewer */
+  onArrive: () => void;
   garage: Garage;
   /** a model failed to download: go back to the first one */
   onModelError: () => void;
 }
 
-function Car({ controls, isStarted, isAlarmOn, onPress, onImpact, garage, onModelError }: CarProps) {
+function Car({ controls, isStarted, isAlarmOn, onPress, onArrive, garage, onModelError }: CarProps) {
   useGLTF(GARAGE_CARS[0].url); // holds the loader until the first car is here
   const camera = useThree((s) => s.camera) as PerspectiveCamera;
   const size = useThree((s) => s.size);
@@ -141,6 +134,8 @@ function Car({ controls, isStarted, isAlarmOn, onPress, onImpact, garage, onMode
   const elapsed = useRef(0);
   const done = useRef(false);
   const baseDistance = useRef(0); // camera to car, level with it
+  const brake = useRef<BrakeState>({ z: -START_DEPTH, velocity: 0, isBraking: false, hasStopped: false });
+  const hasMoved = useRef(false); // false when reduced motion skips the drive: no smoke then
   const [shown, markDrawn] = useGarageSwap(garage.model, garage.direction, drive, shadow);
 
   useEffect(() => {
@@ -172,14 +167,16 @@ function Car({ controls, isStarted, isAlarmOn, onPress, onImpact, garage, onMode
     const time = elapsed.current - INTRO_DELAY;
     const t = MathUtils.clamp(time / INTRO_DRIVE, 0, 1);
 
-    // Fast from afar, braking as it reaches the viewer.
-    drive.current.position.z = -START_DEPTH * (1 - easeOutQuart(t));
-    if (drive.current.position.z > -GLASS_DEPTH) onImpact(); // setState with the same value is a no-op
+    const { share, speed, isBraking } = brakeDrive(time, INTRO_DRIVE, BRAKE_SHARE);
+    const stopped = time - INTRO_DRIVE; // seconds since it stopped; negative while driving
+    drive.current.position.z = -START_DEPTH * (1 - share);
+    const hasStopped = stopped >= 0 && hasMoved.current && brake.current.velocity > 0;
+    if (stopped < 0 && time > 0) hasMoved.current = true;
+    brake.current = { z: drive.current.position.z, velocity: FULL_SPEED * speed, isBraking, hasStopped };
+    if (stopped >= 0) onArrive(); // setState with the same value is a no-op
     // The sun's shadow area is small and sharp, so it travels with the car.
     sunAim.position.z = drive.current.position.z;
     if (sun.current) sun.current.position.z = SUN[2] + drive.current.position.z;
-    // Speed relative to the start (derivative of easeOutQuart): 1 at launch, 0 when stopped.
-    const speed = t < 1 ? (1 - t) ** 3 : 0;
     // Road texture: a light bounce and sway that fade with speed.
     drive.current.position.y = BUMP_HEIGHT * speed * (Math.sin(time * 23) + 0.5 * Math.sin(time * 37));
     drive.current.rotation.z = BUMP_ROLL * speed * Math.sin(time * 17);
@@ -187,13 +184,22 @@ function Car({ controls, isStarted, isAlarmOn, onPress, onImpact, garage, onMode
     const glow = DRL_INTENSITY * MathUtils.clamp(t / LIGHTS_ON, 0, 1);
     lights.current.forEach((m) => (m.emissiveIntensity = glow));
     // A floor shadow stretches badly in motion, so it appears once the car has all but arrived.
-    shadow.current.visible = t > SHADOW_FROM;
-    // Braking: the nose dives and springs back once.
-    const s = MathUtils.clamp((time - INTRO_DRIVE) / SETTLE, 0, 1);
-    drive.current.rotation.x = SETTLE_DIP * Math.sin(Math.PI * s) * (1 - s);
+    shadow.current.visible = share > SHADOW_FROM;
+    // The nose dives as the brakes bite, then the body rocks back and settles.
+    drive.current.rotation.x =
+      stopped < 0
+        ? BRAKE_DIP * (isBraking ? Math.min(1, (1 - speed) * 4) : 0)
+        : BRAKE_DIP * Math.cos(stopped * SPRING) * Math.exp(-stopped * SPRING_DAMPING);
+    const s = MathUtils.clamp(stopped / SETTLE, 0, 1);
 
-    camera.fov = MathUtils.lerp(START_FOV, FINAL_FOV, easeOutQuart(t));
+    camera.fov = MathUtils.lerp(START_FOV, FINAL_FOV, share);
     const target = frameCamera(camera, size.width, size.height);
+    // The stop jolts the camera, as if the viewer flinched.
+    if (hasMoved.current && stopped >= 0 && stopped < SHAKE_TIME) {
+      const fade = (1 - stopped / SHAKE_TIME) ** 2;
+      camera.position.x += SHAKE * fade * Math.sin(stopped * 60);
+      camera.position.y += SHAKE * 0.6 * fade * Math.sin(stopped * 47);
+    }
 
     if (s === 1) {
       done.current = true;
@@ -217,6 +223,7 @@ function Car({ controls, isStarted, isAlarmOn, onPress, onImpact, garage, onMode
           </Fallback>
         </group>
       </group>
+      <BrakeEffects brake={brake} />
       {/* Soft darkening right under the car, on top of the sun's hard shadow. */}
       <group ref={shadow} visible={false} position-y={0.012}>
         <ContactShadows opacity={0.55} blur={2} scale={9} far={3} />
@@ -263,11 +270,12 @@ interface CarViewerProps {
 }
 
 export function CarViewer({ fallback, isStarted, onReady }: CarViewerProps) {
+  const t = useT();
   const controls = useRef<OrbitControlsImpl>(null);
   const presses = useRef<number[]>([]);
   const [isAlarmOn, setAlarmOn] = useState(false);
-  const [isGlassBroken, setGlassBroken] = useState(false);
-  const breakGlass = useCallback(() => setGlassBroken(true), []);
+  const [isArrived, setArrived] = useState(false);
+  const arrive = useCallback(() => setArrived(true), []);
   const [garage, setGarage] = useState<Garage>({ model: 0, color: 0, direction: 1 });
   const stepModel = useCallback((direction: 1 | -1) => {
     setGarage((g) => ({ ...g, model: (g.model + direction + GARAGE_CARS.length) % GARAGE_CARS.length, direction }));
@@ -276,8 +284,8 @@ export function CarViewer({ fallback, isStarted, onReady }: CarViewerProps) {
   const showFirstModel = useCallback(() => setGarage((g) => ({ ...g, model: 0 })), []);
   // The other cars download once the first one has arrived, so changing model feels instant.
   useEffect(() => {
-    if (isGlassBroken) GARAGE_CARS.slice(1).forEach((car) => useGLTF.preload(car.url));
-  }, [isGlassBroken]);
+    if (isArrived) GARAGE_CARS.slice(1).forEach((car) => useGLTF.preload(car.url));
+  }, [isArrived]);
   const handlePress = useCallback(() => {
     const next = registerPress(presses.current, Date.now());
     presses.current = next.times;
@@ -309,7 +317,7 @@ export function CarViewer({ fallback, isStarted, onReady }: CarViewerProps) {
           camera={{ position: [0, 1, 12], fov: 32, near: 0.05 }}
           dpr={[1, 1.75]}
           shadows="soft"
-          aria-label="3D Nissan, drag to rotate or look from above"
+          aria-label={t("3D Nissan, drag to rotate or look from above", "Nissan en 3D, arrastra para girarlo o verlo desde arriba")}
           className="!touch-pan-y [&_canvas]:!touch-pan-y"
         >
           <fog attach="fog" args={[HAZE, 35, 170]} />
@@ -326,7 +334,7 @@ export function CarViewer({ fallback, isStarted, onReady }: CarViewerProps) {
           <Suspense fallback={null}>
             <Scenery />
             <Road />
-            <Car controls={controls} isStarted={isStarted} isAlarmOn={isAlarmOn} onPress={handlePress} onImpact={breakGlass} garage={garage} onModelError={showFirstModel} />
+            <Car controls={controls} isStarted={isStarted} isAlarmOn={isAlarmOn} onPress={handlePress} onArrive={arrive} garage={garage} onModelError={showFirstModel} />
             <SceneReady onReady={onReady} />
           </Suspense>
           {/* Zoom stays off so the mouse wheel keeps scrolling the page. */}
@@ -341,8 +349,7 @@ export function CarViewer({ fallback, isStarted, onReady }: CarViewerProps) {
           />
         </Canvas>
         {/* The garage opens once the car has arrived. */}
-        {isGlassBroken && <GarageControls model={garage.model} color={garage.color} onStep={stepModel} onColor={pickColor} />}
-        <ShatteredGlass isBroken={isGlassBroken} locate={locateImpact} />
+        {isArrived && <GarageControls model={garage.model} color={garage.color} onStep={stepModel} onColor={pickColor} />}
         {/* Only exists while the alarm sounds. */}
         {isAlarmOn && (
           <button

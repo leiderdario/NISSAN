@@ -4,14 +4,14 @@ import dynamic from "next/dynamic";
 import { Fragment, useCallback, useState } from "react";
 import Image from "next/image";
 import { preload } from "react-dom";
-import { MessageCircle } from "lucide-react";
+import { MessageCircle, Smartphone } from "lucide-react";
 import { IntroLoader } from "@/components/intro-loader";
 import { Landscape } from "@/components/landscape";
 import { Button } from "@/components/ui/button";
-import { TRUST } from "@/config/consultant";
 import { GARAGE_CARS } from "@/data/garage";
 import { NEW_MODELS } from "@/data/vehicles";
-import { CTA, SITE, whatsappUrl } from "@/lib/site";
+import { useT } from "@/lib/lang";
+import { CTA, HELLO, ROLE, SITE, SMS_URL, whatsappUrl } from "@/lib/site";
 
 const HERO_MODEL = NEW_MODELS[0];
 const BIG_TEXT = "pointer-events-none select-none text-center font-serif leading-[0.95]";
@@ -25,6 +25,7 @@ const CarViewer = dynamic(
 export function HeroSection({ model }: { model?: string }) {
   // Starts downloading the car with the page instead of after the 3D code has loaded.
   if (model) preload(model, { as: "fetch", crossOrigin: "anonymous" });
+  const t = useT();
   const [isSceneReady, setSceneReady] = useState(!model);
   const [isRevealed, setRevealed] = useState(false);
   const markSceneReady = useCallback(() => setSceneReady(true), []);
@@ -53,18 +54,20 @@ export function HeroSection({ model }: { model?: string }) {
       <div className="relative flex flex-1 flex-col items-center justify-between px-4 pb-2 pt-4 sm:justify-end">
         <div className="pointer-events-none z-20 text-bg [text-shadow:0_2px_12px_rgba(6,24,48,0.65)]">
           <p className="mb-3 text-center font-mono sm:hidden text-[12px] font-bold uppercase tracking-[0.16em]">
-            {SITE.role} · {SITE.dealer}
+            {t(...ROLE)} · {SITE.dealer}
           </p>
           <h1 className={`${BIG_TEXT} text-[clamp(40px,4.6vw,64px)]`}>
-            Your next Nissan
+            {t("Your next Nissan", "Tu próximo Nissan")}
           </h1>
         </div>
         <div className="pointer-events-none relative z-20 text-bg [text-shadow:0_1px_8px_rgba(0,0,0,0.75)]">
           <p className={`${BIG_TEXT} text-[clamp(26px,3.6vw,52px)]`}>
-            without the runaround.
+            {t("without the runaround.", "sin rodeos ni pérdida de tiempo.")}
           </p>
-          <p className="mt-2 text-center text-[15px] font-semibold">
-            ★ {TRUST.rating} · +{TRUST.families} families helped
+          {/* Phones already show the role above the headline. */}
+          <p className="mt-2 hidden text-center text-[15px] font-semibold sm:block">
+            {t(...ROLE)} {t("at", "en")} {SITE.dealer} ({t("English & Spanish", "inglés y español")})
+            <span> · {t("VIP appointments & personalized videos", "Citas VIP y videos personalizados")}</span>
           </p>
         </div>
       </div>
@@ -90,17 +93,23 @@ export function HeroSection({ model }: { model?: string }) {
           into the solid asphalt of the next section so the road carries on without a seam. */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[15] h-[36%] bg-[linear-gradient(to_top,var(--color-asphalt),rgb(0_0_0/0.45)_14%,rgb(0_0_0/0.2)_55%,transparent)]" />
 
-      <div className="relative z-20 flex h-[170px] flex-col items-center justify-center gap-3 px-4 pb-12 sm:h-[130px] sm:pb-0">
-        <Button asChild variant="whatsapp" className="px-9 py-[17px] text-[14px]">
-          <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" data-cursor="link">
-            <MessageCircle size={19} />
-            {CTA}
+      <div className="relative z-20 flex h-[260px] flex-col items-center justify-center gap-3 px-4 pb-12 sm:h-[130px] sm:pb-0">
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <Button asChild variant="whatsapp" className="px-9 py-[17px] text-[14px]">
+            <a href={whatsappUrl(t(...HELLO))} target="_blank" rel="noopener noreferrer" data-cursor="link">
+              <MessageCircle size={19} />
+              {t(...CTA)}
+            </a>
+          </Button>
+          <a href={SMS_URL} data-cursor="link" className="flex items-center gap-2 rounded-full border border-white/70 bg-asphalt/60 px-6 py-3 text-[13px] font-bold uppercase tracking-wide text-white hover:bg-asphalt">
+            <Smartphone size={17} aria-hidden />
+            {t("Send me a text", "Mándame un SMS")}
           </a>
-        </Button>
+        </div>
         {model && (
           <p className="px-16 text-center text-[10px] uppercase tracking-[0.14em] text-bg/80 sm:px-0">
             {/* Credits required by the Attribution licenses of the models and the photo. */}
-            3D models (adapted, CC BY 4.0):{" "}
+            {t("3D models (adapted, CC BY 4.0):", "Modelos 3D (adaptados, CC BY 4.0):")}{" "}
             {GARAGE_CARS.map(({ name, credit }, i) => (
               <Fragment key={name}>
                 {i > 0 && ", "}
@@ -116,7 +125,7 @@ export function HeroSection({ model }: { model?: string }) {
               rel="noopener noreferrer"
               className="underline"
             >
-              Photo by Corey Leopold, CC BY 2.0
+              {t("Photo by Corey Leopold, CC BY 2.0", "Foto de Corey Leopold, CC BY 2.0")}
             </a>
           </p>
         )}

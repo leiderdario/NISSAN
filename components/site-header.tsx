@@ -7,13 +7,14 @@ import { AnimatePresence, motion } from "motion/react";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { CTA, SITE, whatsappUrl } from "@/lib/site";
+import { setLang, useLang, useT, type Text } from "@/lib/lang";
+import { CTA, HELLO, SITE, whatsappUrl } from "@/lib/site";
 
-const LINKS = [
-  { href: "/", label: "Home", tab: null },
-  { href: "/#new", label: "New Cars", tab: "new" },
-  { href: "/#used", label: "Used Cars", tab: "used" },
-  { href: "/#contact", label: "Contact", tab: null },
+const LINKS: { href: string; label: Text; tab: string | null }[] = [
+  { href: "/", label: ["Home", "Inicio"], tab: null },
+  { href: "/#new", label: ["New Cars", "Autos nuevos"], tab: "new" },
+  { href: "/#used", label: ["Used Cars", "Seminuevos"], tab: "used" },
+  { href: "/#contact", label: ["Contact", "Contacto"], tab: null },
 ];
 
 function switchTab(tab: string | null) {
@@ -37,6 +38,8 @@ export function SiteHeader() {
   const atTop = useAtTop();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const lang = useLang();
+  const t = useT();
 
   useEffect(() => {
     setOpen(false);
@@ -47,6 +50,12 @@ export function SiteHeader() {
 
   return (
     <>
+      <a
+        href="#main"
+        className="fixed left-4 top-[-60px] z-[999] rounded-sm bg-text px-4.5 py-3 font-semibold text-bg transition-[top] focus:top-4"
+      >
+        {t("Skip to content", "Saltar al contenido")}
+      </a>
       <header
         className={cn(
           "fixed inset-x-0 top-0 z-[500] h-[var(--nav-h)] border-b transition-colors duration-300",
@@ -59,9 +68,9 @@ export function SiteHeader() {
           <Link href="/" className="flex items-center gap-3">
             <img src="/icon.svg" alt="" width={40} height={40} className="drop-shadow-[0_2px_6px_rgb(6_24_48/0.35)]" />
             <span>
-              <span className="block font-serif text-[19px] leading-tight">{SITE.brand}</span>
+              <span className="block font-serif text-[19px] leading-tight">{SITE.name}</span>
               <span className="block text-[11px] text-white/75">
-                at {SITE.dealer}
+                {t("at", "en")} {SITE.dealer}
               </span>
             </span>
           </Link>
@@ -77,7 +86,7 @@ export function SiteHeader() {
                   pathname === link.href ? "font-semibold opacity-100" : "opacity-75"
                 )}
               >
-                {link.label}
+                {t(...link.label)}
                 <span
                   className={cn(
                     "absolute -bottom-1 left-0 h-0.5 w-0 transition-all duration-300 group-hover:w-full",
@@ -91,10 +100,21 @@ export function SiteHeader() {
 
           <div className="flex items-center gap-2 sm:gap-3.5">
             <Button asChild variant="whatsapp" size="sm" className="hidden sm:inline-flex">
-              <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
-                {CTA}
+              <a href={whatsappUrl(t(...HELLO))} target="_blank" rel="noopener noreferrer">
+                {t(...CTA)}
               </a>
             </Button>
+            <button
+              type="button"
+              onClick={() => setLang(lang === "en" ? "es" : "en")}
+              aria-label={lang === "en" ? "Cambiar a español" : "Switch to English"}
+              data-cursor="link"
+              className="flex h-[34px] cursor-pointer items-center gap-1 rounded-full border border-white/50 px-3 text-[12px] font-bold"
+            >
+              <span className={cn(lang !== "en" && "opacity-50")}>EN</span>
+              <span aria-hidden>/</span>
+              <span className={cn(lang !== "es" && "opacity-50")}>ES</span>
+            </button>
             <button
               aria-label="Menu"
               aria-expanded={open}
@@ -126,13 +146,13 @@ export function SiteHeader() {
                   switchTab(link.tab);
                 }}
               >
-                {link.label}
+                {t(...link.label)}
               </Link>
             ))}
 
             <Button asChild variant="whatsapp" className="mt-4">
-              <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
-                {CTA}
+              <a href={whatsappUrl(t(...HELLO))} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
+                {t(...CTA)}
               </a>
             </Button>
           </motion.div>
