@@ -1,0 +1,44 @@
+import { Star } from "lucide-react";
+import { TESTIMONIALS } from "@/config/consultant";
+import { cn } from "@/lib/utils";
+
+function Stars({ count }: { count: number }) {
+  return (
+    <div role="img" aria-label={`${count} out of 5 stars`} className="flex gap-1">
+      {[1, 2, 3, 4, 5].map((n) => (
+        <Star key={n} size={18} className={cn(n <= count ? "fill-lane text-lane" : "fill-white/15 text-white/15")} />
+      ))}
+    </div>
+  );
+}
+
+export function Testimonials() {
+  return (
+    <section id="reviews" className="border-t-4 border-accent bg-asphalt-2 py-20 text-white">
+      <div className="wrap">
+        <p className="font-mono text-[12px] font-bold uppercase tracking-[0.16em] text-lane">Reviews</p>
+        <h2 className="mt-3 text-[clamp(34px,4.4vw,56px)]">What buyers say</h2>
+        {/* Móvil: carrusel deslizable. Desde sm: grid. */}
+        <ul
+          tabIndex={0}
+          aria-label="Customer reviews"
+          className="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 sm:grid sm:grid-cols-2 sm:overflow-visible lg:grid-cols-4"
+        >
+          {TESTIMONIALS.map((t) => (
+            <li key={t.name} className="flex w-[82%] shrink-0 snap-start flex-col gap-4 rounded-lg border border-white/10 bg-asphalt p-6 sm:w-auto">
+              <Stars count={t.stars} />
+              <blockquote className="flex-1 text-[16px] leading-relaxed">“{t.text}”</blockquote>
+              <div className="border-t border-white/10 pt-3">
+                <p className="font-display text-[20px] font-bold uppercase leading-none">{t.name}</p>
+                <p className="mt-1 text-[13px] text-white/60">{t.car}</p>
+              </div>
+              {t.sample && (
+                <p className="self-start rounded-sm bg-accent px-2 py-1 text-[10.5px] font-bold uppercase tracking-[0.1em]">Sample review</p>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}

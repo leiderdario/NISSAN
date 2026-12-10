@@ -1,0 +1,737 @@
+{
+ "1FMCU0G68MUA95784": {
+  "model": "Escape",
+  "body": "SUV",
+  "drive": "2WD",
+  "fuel": "Gasoline",
+  "transmission": "Automatic",
+  "engine": "1.5L 3-cyl",
+  "doors": "4",
+  "builtIn": "United States"
+ },
+ "3VV3B7AX0MM088676": {
+  "model": "Tiguan",
+  "body": "SUV",
+  "fuel": "Gasoline",
+  "transmission": "Automatic",
+  "engine": "2.0L 4-cyl",
+  "builtIn": "Mexico"
+ },
+ "1N4CZ1CV8RC550404": {
+  "model": "Leaf",
+  "body": "Hatchback",
+  "drive": "2WD",
+  "fuel": "Electric",
+  "doors": "4",
+  "builtIn": "United States"
+ },
+ "3N1AB8CV2NY216551": {
+  "model": "Sentra",
+  "body": "Sedan",
+  "drive": "2WD",
+  "fuel": "Gasoline",
+  "transmission": "CVT",
+  "engine": "2.0L",
+  "doors": "4",
+  "builtIn": "Mexico"
+ },
+ "3N1CP5CV7ML517191": {
+  "model": "Kicks",
+  "body": "Hatchback",
+  "drive": "2WD",
+  "fuel": "Gasoline",
+  "transmission": "CVT",
+  "engine": "1.6L",
+  "doors": "4",
+  "builtIn": "Mexico"
+ },
+ "1G1ZD5ST4SF129142": {
+  "model": "Malibu",
+  "body": "Sedan",
+  "fuel": "Gasoline",
+  "engine": "1.5L 4-cyl",
+  "doors": "4",
+  "builtIn": "United States"
+ },
+ "3N1AB8BV6RY233599": {
+  "model": "Sentra",
+  "body": "Sedan",
+  "drive": "2WD",
+  "fuel": "Gasoline",
+  "transmission": "CVT",
+  "engine": "2.0L",
+  "doors": "4",
+  "builtIn": "Mexico"
+ },
+ "3N1CN8EVXLL862380": {
+  "model": "Versa",
+  "body": "Sedan",
+  "drive": "2WD",
+  "fuel": "Gasoline",
+  "engine": "1.6L",
+  "doors": "4",
+  "builtIn": "Mexico"
+ },
+ "3VWBX7BU9SM051989": {
+  "model": "Jetta",
+  "body": "Sedan",
+  "drive": "FWD",
+  "fuel": "Gasoline",
+  "transmission": "Automatic",
+  "engine": "1.5L 4-cyl",
+  "doors": "4",
+  "builtIn": "Mexico"
+ },
+ "1FMCU0H6XNUB92453": {
+  "model": "Escape",
+  "body": "SUV",
+  "drive": "2WD",
+  "fuel": "Gasoline",
+  "transmission": "Automatic",
+  "engine": "1.5L 3-cyl",
+  "doors": "4",
+  "builtIn": "United States"
+ },
+ "3VV3B7AXXNM079498": {
+  "model": "Tiguan",
+  "body": "SUV",
+  "fuel": "Gasoline",
+  "transmission": "Automatic",
+  "engine": "2.0L 4-cyl",
+  "builtIn": "Mexico"
+ },
+ "2FMPK4J90RBA94417": {
+  "model": "Edge",
+  "body": "SUV",
+  "drive": "AWD",
+  "fuel": "Gasoline",
+  "engine": "2.0L 4-cyl",
+  "doors": "4",
+  "builtIn": "Canada"
+ },
+ "JN1BF0AA7PM408998": {
+  "model": "Ariya Hatchback",
+  "body": "Hatchback",
+  "drive": "2WD",
+  "fuel": "Electric",
+  "doors": "4",
+  "builtIn": "Japan"
+ },
+ "KMHLP4DGXSU905909": {
+  "model": "Elantra",
+  "body": "Sedan",
+  "fuel": "Gasoline",
+  "engine": "2.0L",
+  "doors": "4",
+  "builtIn": "South Korea"
+ },
+ "JN8BT3BA9PW434758": {
+  "model": "Rogue",
+  "body": "SUV",
+  "drive": "2WD",
+  "fuel": "Gasoline",
+  "transmission": "CVT",
+  "engine": "1.5L 3-cyl",
+  "doors": "4",
+  "builtIn": "Japan"
+ },
+ "3N1CP5BV4SL499750": {
+  "model": "Kicks Play",
+  "body": "Hatchback",
+  "drive": "2WD",
+  "fuel": "Gasoline",
+  "transmission": "CVT",
+  "engine": "1.6L",
+  "doors": "4",
+  "builtIn": "Mexico"
+ },
+ "JN1HZ14S6GX153870": {
+  "model": "300ZX",
+  "body": "Hatchback",
+  "drive": "2WD",
+  "fuel": "Gasoline",
+  "engine": "3.0L 6-cyl",
+  "doors": "2",
+  "builtIn": "Japan"
+ },
+ "ZACNJDC12PPP19444": {
+  "model": "Renegade",
+  "body": "SUV",
+  "drive": "AWD",
+  "fuel": "Gasoline",
+  "engine": "1.3L 4-cyl",
+  "doors": "4",
+  "builtIn": "Italy"
+ },
+ "KNDPU3DF5R7309826": {
+  "model": "Sportage",
+  "body": "SUV",
+  "drive": "2WD",
+  "fuel": "Gasoline",
+  "engine": "2.5L",
+  "doors": "5",
+  "builtIn": "South Korea"
+ },
+ "3VW7X7BU6SM067315": {
+  "model": "Jetta",
+  "body": "Sedan",
+  "drive": "FWD",
+  "fuel": "Gasoline",
+  "transmission": "Automatic",
+  "engine": "1.5L 4-cyl",
+  "doors": "4",
+  "builtIn": "Mexico"
+ },
+ "1GKKNUL41PZ250437": {
+  "model": "Acadia",
+  "body": "SUV",
+  "drive": "AWD",
+  "fuel": "Gasoline",
+  "engine": "2.0L 4-cyl",
+  "doors": "4",
+  "builtIn": "United States"
+ },
+ "3CZRZ2H32SM766474": {
+  "model": "HR-V",
+  "body": "SUV",
+  "drive": "4WD",
+  "fuel": "Gasoline",
+  "transmission": "CVT",
+  "engine": "2.0L 4-cyl",
+  "doors": "5",
+  "builtIn": "Mexico"
+ },
+ "JN8CF0BF6SM767588": {
+  "model": "Ariya MPV",
+  "body": "SUV",
+  "drive": "4WD",
+  "fuel": "Electric",
+  "doors": "4",
+  "builtIn": "Japan"
+ },
+ "3C4NJDBN5PT500199": {
+  "model": "Compass",
+  "body": "SUV",
+  "drive": "4WD",
+  "fuel": "Gasoline",
+  "engine": "2.0L 4-cyl",
+  "doors": "4",
+  "builtIn": "Mexico"
+ },
+ "WA1GAAFY7P2076063": {
+  "model": "Q5",
+  "body": "SUV",
+  "drive": "AWD",
+  "fuel": "Gasoline",
+  "transmission": "Automatic",
+  "engine": "2.0L 4-cyl",
+  "doors": "4",
+  "builtIn": "Mexico"
+ },
+ "1FMCU9JAXSUB44949": {
+  "model": "Escape",
+  "body": "SUV",
+  "drive": "4WD",
+  "fuel": "Gasoline",
+  "engine": "2.0L",
+  "doors": "4",
+  "builtIn": "United States"
+ },
+ "5YFP4MCE2SP222484": {
+  "model": "Corolla",
+  "body": "Sedan",
+  "drive": "2WD",
+  "fuel": "Gasoline",
+  "transmission": "CVT",
+  "engine": "2.0L 4-cyl",
+  "doors": "4",
+  "builtIn": "United States"
+ },
+ "3N1AB8CV7SY337779": {
+  "model": "Sentra",
+  "body": "Sedan",
+  "drive": "2WD",
+  "fuel": "Gasoline",
+  "transmission": "CVT",
+  "engine": "2.0L",
+  "doors": "4",
+  "builtIn": "Mexico"
+ },
+ "JTDB4MEE4T3040383": {
+  "model": "Corolla",
+  "body": "Sedan",
+  "drive": "2WD",
+  "fuel": "Gasoline",
+  "transmission": "CVT",
+  "engine": "2.0L 4-cyl",
+  "doors": "4",
+  "builtIn": "Japan"
+ },
+ "5N1DR3AA3SC234971": {
+  "model": "Pathfinder",
+  "body": "SUV",
+  "drive": "2WD",
+  "fuel": "Gasoline",
+  "transmission": "Automatic",
+  "engine": "3.5L",
+  "doors": "4",
+  "builtIn": "United States"
+ },
+ "19XFL2H87PE006421": {
+  "model": "Civic",
+  "body": "Hatchback",
+  "drive": "2WD",
+  "fuel": "Gasoline",
+  "transmission": "CVT",
+  "engine": "2.0L 4-cyl",
+  "doors": "5",
+  "builtIn": "United States"
+ },
+ "KM8KNDAF7PU199163": {
+  "model": "Ioniq 5",
+  "body": "SUV",
+  "drive": "4WD",
+  "fuel": "Electric",
+  "transmission": "Automatic",
+  "doors": "5",
+  "builtIn": "South Korea"
+ },
+ "W1N4N4GB8SJ639024": {
+  "model": "GLA-Class",
+  "body": "SUV",
+  "fuel": "Gasoline",
+  "transmission": "Automated manual",
+  "engine": "2.0L 4-cyl",
+  "doors": "4",
+  "builtIn": "Germany"
+ },
+ "JTDBCMFE8R3068049": {
+  "model": "Corolla",
+  "body": "Sedan",
+  "drive": "2WD",
+  "fuel": "Hybrid",
+  "transmission": "CVT",
+  "engine": "1.8L 4-cyl",
+  "doors": "4",
+  "builtIn": "Japan"
+ },
+ "3KPFW4DC2SE166387": {
+  "model": "K4",
+  "body": "Sedan",
+  "fuel": "Gasoline",
+  "engine": "1.6L",
+  "doors": "4",
+  "builtIn": "Mexico"
+ },
+ "JTDBCMFE2R3043910": {
+  "model": "Corolla",
+  "body": "Sedan",
+  "drive": "2WD",
+  "fuel": "Hybrid",
+  "transmission": "CVT",
+  "engine": "1.8L 4-cyl",
+  "doors": "4",
+  "builtIn": "Japan"
+ },
+ "WAUDACF56SA004731": {
+  "model": "A5",
+  "body": "Hatchback",
+  "drive": "AWD",
+  "fuel": "Gasoline",
+  "transmission": "Automatic",
+  "engine": "2.0L 4-cyl",
+  "doors": "4",
+  "builtIn": "Germany"
+ },
+ "WA1ABAFY1P2173777": {
+  "model": "Q5",
+  "body": "SUV",
+  "drive": "AWD",
+  "fuel": "Gasoline",
+  "transmission": "Automatic",
+  "engine": "2.0L 4-cyl",
+  "doors": "4",
+  "builtIn": "Mexico"
+ },
+ "5N1BT3BB9SC824270": {
+  "model": "Rogue",
+  "body": "SUV",
+  "drive": "4WD",
+  "fuel": "Gasoline",
+  "transmission": "CVT",
+  "engine": "1.5L",
+  "doors": "4",
+  "builtIn": "United States"
+ },
+ "JN8BT3BA9PW432086": {
+  "model": "Rogue",
+  "body": "SUV",
+  "drive": "2WD",
+  "fuel": "Gasoline",
+  "transmission": "CVT",
+  "engine": "1.5L 3-cyl",
+  "doors": "4",
+  "builtIn": "Japan"
+ },
+ "3GKALMEG7TL234298": {
+  "model": "Terrain",
+  "body": "SUV",
+  "drive": "FWD",
+  "fuel": "Gasoline",
+  "engine": "1.5L 4-cyl",
+  "doors": "4",
+  "builtIn": "Mexico"
+ },
+ "3N8AP6CE9TL409376": {
+  "model": "Kicks MPV",
+  "body": "SUV",
+  "drive": "2WD",
+  "fuel": "Gasoline",
+  "transmission": "CVT",
+  "engine": "2.0L 4-cyl",
+  "doors": "4",
+  "builtIn": "Mexico"
+ },
+ "3N1AB9DV0VY228315": {
+  "model": "Sentra",
+  "body": "Sedan",
+  "drive": "2WD",
+  "fuel": "Gasoline",
+  "engine": "2.0L",
+  "doors": "4",
+  "builtIn": "Mexico"
+ },
+ "5NMP24GL6TH192366": {
+  "model": "Santa Fe",
+  "body": "SUV",
+  "drive": "2WD",
+  "fuel": "Gasoline",
+  "engine": "2.5L",
+  "doors": "5",
+  "builtIn": "United States"
+ },
+ "5N1DR3CB7RC238277": {
+  "model": "Pathfinder",
+  "body": "SUV",
+  "drive": "2WD",
+  "fuel": "Gasoline",
+  "transmission": "Automatic",
+  "engine": "3.5L",
+  "doors": "4",
+  "builtIn": "United States"
+ },
+ "JTDBCMFE1S3087533": {
+  "model": "Corolla",
+  "body": "Sedan",
+  "drive": "2WD",
+  "fuel": "Hybrid",
+  "engine": "1.8L 4-cyl",
+  "doors": "4",
+  "builtIn": "Japan"
+ },
+ "JM3KKBHA9R1121653": {
+  "model": "CX-90",
+  "body": "SUV",
+  "drive": "4WD",
+  "fuel": "Plug-in hybrid",
+  "transmission": "Automatic",
+  "engine": "2.5L 4-cyl",
+  "builtIn": "Japan"
+ },
+ "5N1DR3AA5SC208811": {
+  "model": "Pathfinder",
+  "body": "SUV",
+  "drive": "2WD",
+  "fuel": "Gasoline",
+  "transmission": "Automatic",
+  "engine": "3.5L",
+  "doors": "4",
+  "builtIn": "United States"
+ },
+ "5N1DL1FR9PC356956": {
+  "model": "QX60",
+  "body": "SUV",
+  "drive": "2WD",
+  "fuel": "Gasoline",
+  "engine": "3.5L",
+  "doors": "4",
+  "builtIn": "United States"
+ },
+ "5FNRL6H62SB080626": {
+  "model": "Odyssey",
+  "body": "Minivan",
+  "drive": "2WD",
+  "fuel": "Gasoline",
+  "transmission": "Automatic",
+  "engine": "3.5L 6-cyl",
+  "doors": "5",
+  "builtIn": "United States"
+ },
+ "1N4AA6FV2PC502269": {
+  "model": "Maxima",
+  "body": "Sedan",
+  "drive": "2WD",
+  "fuel": "Gasoline",
+  "transmission": "CVT",
+  "engine": "3.5L 6-cyl",
+  "doors": "4",
+  "builtIn": "United States"
+ },
+ "KNDNB4H35R6432678": {
+  "model": "Carnival",
+  "body": "Minivan",
+  "drive": "2WD",
+  "fuel": "Gasoline",
+  "engine": "3.5L",
+  "builtIn": "South Korea"
+ },
+ "WBA23GG00S7S56077": {
+  "model": "228i",
+  "body": "Sedan",
+  "drive": "AWD",
+  "fuel": "Gasoline",
+  "engine": "2.0L 4-cyl",
+  "doors": "4",
+  "builtIn": "Germany"
+ },
+ "KMTG14SCXTU164946": {
+  "model": "G70",
+  "body": "Sedan",
+  "drive": "RWD",
+  "fuel": "Gasoline",
+  "engine": "2.5L 4-cyl",
+  "doors": "4",
+  "builtIn": "South Korea"
+ },
+ "1C4RJKBG9R8603618": {
+  "model": "Grand Cherokee L",
+  "body": "SUV",
+  "drive": "4WD",
+  "fuel": "Gasoline",
+  "engine": "3.6L 6-cyl",
+  "doors": "4",
+  "builtIn": "United States"
+ },
+ "2GCPACED0S1144504": {
+  "model": "Silverado",
+  "body": "Pickup",
+  "drive": "2WD",
+  "fuel": "Gasoline",
+  "engine": "5.3L 8-cyl",
+  "builtIn": "Canada"
+ },
+ "WAUD3BF2XPN071066": {
+  "model": "A6",
+  "body": "Sedan",
+  "drive": "AWD",
+  "fuel": "Gasoline",
+  "transmission": "Automatic",
+  "engine": "2.0L 4-cyl",
+  "doors": "4",
+  "builtIn": "Germany"
+ },
+ "1FDWE3FS1BDB25828": {
+  "model": "E-350",
+  "body": "Commercial",
+  "drive": "RWD",
+  "fuel": "Gasoline",
+  "engine": "6.8L 10-cyl",
+  "builtIn": "United States"
+ },
+ "JTDACACU4S3044777": {
+  "model": "Prius Prime (PHEV)",
+  "body": "Hatchback",
+  "drive": "2WD",
+  "fuel": "Plug-in hybrid",
+  "transmission": "e-CVT",
+  "engine": "2.0L 4-cyl",
+  "doors": "5",
+  "builtIn": "Japan"
+ },
+ "JTDBCMFE9T3147561": {
+  "model": "Corolla",
+  "body": "Sedan",
+  "drive": "2WD",
+  "fuel": "Hybrid",
+  "transmission": "CVT",
+  "engine": "1.8L 4-cyl",
+  "doors": "4",
+  "builtIn": "Japan"
+ },
+ "JTDAAAAF1P3010930": {
+  "model": "Crown",
+  "body": "Sedan",
+  "drive": "4WD",
+  "fuel": "Hybrid",
+  "engine": "2.5L 4-cyl",
+  "doors": "4",
+  "builtIn": "Japan"
+ },
+ "KNDNB5KA7T6117479": {
+  "model": "Carnival",
+  "body": "Minivan",
+  "drive": "2WD",
+  "fuel": "Hybrid",
+  "engine": "1.6L",
+  "builtIn": "South Korea"
+ },
+ "3FTTW8J37TRA00861": {
+  "model": "Maverick",
+  "body": "Pickup",
+  "drive": "AWD",
+  "fuel": "Hybrid",
+  "engine": "2.5L 4-cyl",
+  "builtIn": "Mexico"
+ },
+ "7MUEAABG5SV126704": {
+  "model": "Corolla Cross",
+  "body": "SUV",
+  "drive": "4WD",
+  "fuel": "Gasoline",
+  "transmission": "CVT",
+  "engine": "2.0L 4-cyl",
+  "doors": "5",
+  "builtIn": "United States"
+ },
+ "5N1DR3BD0SC206151": {
+  "model": "Pathfinder",
+  "body": "SUV",
+  "drive": "4WD",
+  "fuel": "Gasoline",
+  "transmission": "Automatic",
+  "engine": "3.5L",
+  "doors": "4",
+  "builtIn": "United States"
+ },
+ "5TFKB5AB7PX023714": {
+  "model": "Tundra",
+  "body": "Pickup",
+  "drive": "2WD",
+  "fuel": "Gasoline",
+  "engine": "3.4L 6-cyl",
+  "builtIn": "United States"
+ },
+ "5N1DR3CE1TC200805": {
+  "model": "Pathfinder",
+  "body": "SUV",
+  "drive": "4WD",
+  "fuel": "Gasoline",
+  "transmission": "Automatic",
+  "engine": "3.5L 6-cyl",
+  "doors": "4",
+  "builtIn": "United States"
+ },
+ "3MW89CW03T8F90879": {
+  "model": "330i",
+  "body": "Sedan",
+  "drive": "AWD",
+  "fuel": "Gasoline",
+  "engine": "2.0L 4-cyl",
+  "doors": "4",
+  "builtIn": "Mexico"
+ },
+ "3TMKB5FNXSM031730": {
+  "model": "Tacoma",
+  "body": "Pickup",
+  "drive": "2WD",
+  "fuel": "Gasoline",
+  "engine": "2.4L 4-cyl",
+  "builtIn": "Mexico"
+ },
+ "1FTFW3L89SKE54377": {
+  "model": "F-150",
+  "body": "Pickup",
+  "drive": "4WD",
+  "fuel": "Gasoline",
+  "engine": "3.5L 6-cyl",
+  "builtIn": "United States"
+ },
+ "3TMLB5JN8RM037015": {
+  "model": "Tacoma",
+  "body": "Pickup",
+  "drive": "4WD",
+  "fuel": "Gasoline",
+  "engine": "2.4L 4-cyl",
+  "builtIn": "Mexico"
+ },
+ "1C6SRFJP4SN567841": {
+  "model": "1500",
+  "body": "Pickup",
+  "drive": "4WD",
+  "fuel": "Gasoline",
+  "transmission": "Automatic",
+  "engine": "3.0L 6-cyl",
+  "builtIn": "United States"
+ },
+ "JM3KKCHD6T1353151": {
+  "model": "CX-90",
+  "body": "SUV",
+  "drive": "4WD",
+  "fuel": "Hybrid",
+  "transmission": "Automatic",
+  "engine": "3.3L 6-cyl",
+  "builtIn": "Japan"
+ },
+ "1C4PJXEG0TW254738": {
+  "model": "Wrangler",
+  "body": "SUV",
+  "drive": "4WD",
+  "fuel": "Gasoline",
+  "engine": "3.6L 6-cyl",
+  "doors": "4",
+  "builtIn": "United States"
+ },
+ "W1N0J8EB3NG061646": {
+  "model": "GLC-Class",
+  "body": "SUV",
+  "drive": "AWD",
+  "fuel": "Gasoline",
+  "transmission": "Automatic",
+  "engine": "2.0L 4-cyl",
+  "doors": "4",
+  "builtIn": "Germany"
+ },
+ "3GCPKBEK4TG199925": {
+  "model": "Silverado",
+  "body": "Pickup",
+  "drive": "4WD",
+  "fuel": "Gasoline",
+  "engine": "2.7L 4-cyl",
+  "builtIn": "Mexico"
+ },
+ "1GTRHAED7TZ318781": {
+  "model": "Sierra",
+  "body": "Pickup",
+  "drive": "2WD",
+  "fuel": "Gasoline",
+  "engine": "5.3L 8-cyl",
+  "builtIn": "United States"
+ },
+ "3GCPACE89RG103650": {
+  "model": "Silverado",
+  "body": "Pickup",
+  "drive": "2WD",
+  "fuel": "Diesel",
+  "engine": "3.0L 6-cyl",
+  "builtIn": "Mexico"
+ },
+ "JN1BZ4BH5RM360222": {
+  "model": "Nissan Z",
+  "body": "Coupe",
+  "drive": "2WD",
+  "fuel": "Gasoline",
+  "engine": "3.0L",
+  "doors": "2",
+  "builtIn": "Japan"
+ },
+ "WU1ARBF10PD042065": {
+  "model": "RS Q8",
+  "body": "SUV",
+  "drive": "AWD",
+  "fuel": "Gasoline",
+  "transmission": "Automatic",
+  "engine": "4.0L 8-cyl",
+  "doors": "4",
+  "builtIn": "Slovakia"
+ }
+}

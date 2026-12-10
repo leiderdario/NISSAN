@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Original mark for the consultant (not the Nissan logo): the hero's road and sierra inside a chrome ring. -->
+  <defs>
+    <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="0.45" stop-color="#d6e2f2"/>
+      <stop offset="0.53" stop-color="#5f7fa8"/>
+      <stop offset="1" stop-color="#f4f8ff"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c4f91"/>
+      <stop offset="1" stop-color="#84a4cf"/>
+    </linearGradient>
+    <clipPath id="inside"><circle cx="32" cy="32" r="25"/></clipPath>
+  </defs>
+  <circle cx="32" cy="32" r="31" fill="#c3002f"/>
+  <g clip-path="url(#inside)">
+    <rect width="64" height="64" fill="url(#sky)"/>
+    <path d="M4 39 17 26l6 5 10-12 11 13 6-4 10 11Z" fill="#eef3fa"/>
+    <path d="M17 26l6 5 10-12 11 13 6-4" fill="none" stroke="#9fb4cf" stroke-width="1"/>
+    <rect y="38" width="64" height="26" fill="#6f7040"/>
+    <path d="M30.6 38h2.8L50 64H14Z" fill="#2b2d31"/>
+    <path d="M31.6 38h.3L30 64h-2.2ZM32.1 38h.3L36.2 64H34Z" fill="#f2c230"/>
+  </g>
+  <circle cx="32" cy="32" r="26.5" fill="none" stroke="url(#chrome)" stroke-width="4"/>
+</svg>

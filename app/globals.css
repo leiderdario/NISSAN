@@ -1,0 +1,333 @@
+@import "tailwindcss";
+
+@theme {
+  /* ---- Showroom claro ---- */
+  --color-bg: #ffffff;
+  --color-surface: #f4f5f7;
+  --color-border: #e3e6ea;
+  --color-text: #111418;
+  --color-text-muted: #5b6470;
+  --color-accent: #c3002f; /* solo precios, tabs activas, etiquetas y detalles */
+  --color-accent-hover: #a30027;
+  --color-whatsapp: #25d366; /* solo botones de WhatsApp, con texto oscuro (contraste AA) */
+  --color-photo: #ffffff; /* fondo de las fotos de carros */
+  /* ---- Identidad de concesionario: negro asfalto con leve gris ---- */
+  --color-asphalt: #1d1e20;
+  --color-asphalt-2: #2a2c2f;
+  --color-lane: #f2c230; /* doble línea amarilla */
+
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+
+  --ease-sylo: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  --animate-marquee: marquee 28s linear infinite;
+}
+
+:root {
+  --nav-h: 78px;
+  color-scheme: light;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  h1 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.08;
+  }
+  /* Títulos de sección: mayúsculas condensadas, como los letreros de concesionario. */
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    line-height: 1.02;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-bg);
+  }
+  /* Barra de scroll: carril asfalto, pulgar rojo Nissan. */
+  ::-webkit-scrollbar {
+    width: 12px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-asphalt);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-accent);
+    border-radius: 8px;
+    border: 3px solid var(--color-asphalt);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-accent-hover);
+  }
+  * {
+    scrollbar-color: var(--color-accent) var(--color-asphalt);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+  /* Activado por components/custom-cursor.tsx solo con mouse fino */
+  .has-cursor,
+  .has-cursor a,
+  .has-cursor button,
+  .has-cursor [data-cursor] {
+    cursor: none;
+  }
+}
+
+@layer utilities {
+  .wrap {
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: 32px;
+  }
+  @media (max-width: 640px) {
+    .wrap {
+      padding-inline: 20px;
+    }
+  }
+
+  /* Panel de contenido que respeta reduced-motion sin depender de JS para el estado inicial */
+  .reveal-up {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal-up {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* Loader inicial: una llanta rueda 204px (260 de pista - 56 de llanta) dejando su huella.
+   Sin animación queda quieta al final de la pista, con la huella completa. */
+.loader-tire {
+  transform: translateX(204px) rotate(417deg); /* 204px / (π · 56px) · 360° = sin patinar */
+}
+.loader-trail {
+  width: 212px;
+}
+
+@keyframes loader-roll {
+  from {
+    transform: translateX(0) rotate(0);
+  }
+  to {
+    transform: translateX(204px) rotate(417deg);
+  }
+}
+@keyframes loader-mark {
+  from {
+    width: 0;
+  }
+  to {
+    width: 212px;
+  }
+}
+@keyframes loader-pass {
+  0%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .loader-tire {
+    animation: loader-roll 1.6s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+  }
+  .loader-trail {
+    animation: loader-mark 1.6s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+  }
+  .loader-pass {
+    animation: loader-pass 1.6s linear infinite;
+  }
+}
+
+/* La palabra NISSAN del hero: plata cromada con un brillo que recorre las letras. */
+.nissan-shine {
+  background:
+    /* brillo que se mueve */
+    linear-gradient(105deg, transparent 43%, rgb(255 255 255 / 0.65) 47%, #fff 50%, rgb(255 255 255 / 0.65) 53%, transparent 57%)
+      100% 0 / 250% 100% no-repeat,
+    /* cromo que refleja el cielo: blanco arriba, azul acero en el corte central */
+    linear-gradient(180deg, #fff 8%, #d6e2f2 30%, #fff 44%, #5f7fa8 53%, #a9bfdc 68%, #f4f8ff 80%, #8ba5c8 96%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 1px rgb(8 30 62 / 0.9)) drop-shadow(0 4px 12px rgb(8 30 62 / 0.65));
+}
+
+@keyframes shine {
+  0% {
+    background-position: 100% 0, 0 0;
+  }
+  60%,
+  100% {
+    background-position: 0 0, 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nissan-shine {
+    animation: shine 4s ease-in-out infinite;
+  }
+}
+
+/* Vidrio del hero (shattered-glass.tsx): se rompe, el centro sale disparado, el resto cae y la pantalla queda limpia.
+   Con movimiento reducido no hay vidrio. */
+.glass-break {
+  display: none;
+}
+
+.glass-piece {
+  fill: rgb(214 230 246 / 0.16);
+  stroke: rgb(255 255 255 / 0.85);
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.glass-spark {
+  fill: #fff;
+  filter: drop-shadow(0 0 3px rgb(255 255 255 / 0.9));
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Gravedad: arranca lento y acelera al caer. */
+@keyframes glass-fall {
+  to {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) rotate(var(--spin)) rotateX(var(--tilt));
+  }
+}
+
+/* Los trozos que golpea el carro vuelan hacia la cámara. */
+@keyframes glass-punch {
+  to {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) rotate(var(--spin)) rotateX(var(--tilt)) scale(1.9);
+  }
+}
+
+@keyframes glass-spark {
+  to {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) rotate(220deg) scale(0.3);
+  }
+}
+
+@keyframes glass-flash {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes glass-hit {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-5px, 4px);
+  }
+  50% {
+    transform: translate(4px, -3px);
+  }
+  75% {
+    transform: translate(-2px, 1px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .glass-break {
+    display: inline;
+    animation: glass-hit 0.32s ease-out;
+  }
+  .glass-piece {
+    animation: glass-fall 0.95s cubic-bezier(0.55, 0, 0.9, 0.5) both;
+  }
+  .glass-punched {
+    animation: glass-punch 0.6s cubic-bezier(0.2, 0.6, 0.3, 1) both;
+  }
+  .glass-spark {
+    animation: glass-spark 0.7s cubic-bezier(0.15, 0.7, 0.3, 1) both;
+  }
+  .glass-flash {
+    animation: glass-flash 0.35s ease-out both;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Lenis: evita el scroll nativo mientras la librería controla el desplazamiento suave */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Christmas (contact section only; see components/christmas.tsx) */
+@keyframes snow-fall {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(100%); }
+}
+@keyframes snow-sway {
+  50% { transform: translateX(18px) rotate(90deg); }
+}
+@keyframes twinkle {
+  50% { opacity: 0.35; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .snow-fall { animation: snow-fall linear infinite; }
+  .snow-sway { animation: snow-sway 5s ease-in-out infinite; }
+  .twinkle { animation: twinkle 1.8s ease-in-out infinite; }
+}
