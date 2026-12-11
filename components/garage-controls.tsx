@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, RotateCw } from "lucide-react";
 import { GARAGE_CARS, GARAGE_COLORS } from "@/data/garage";
 import { useT } from "@/lib/lang";
 import { cn } from "@/lib/utils";
@@ -17,10 +17,12 @@ interface GarageControlsProps {
   /** +1 brings the next model, -1 the previous one */
   onStep: (direction: 1 | -1) => void;
   onColor: (color: number) => void;
+  /** turns the car a quarter turn */
+  onTurn: () => void;
 }
 
 /** Video-game garage: big arrows change the model; the card under its name changes the paint. */
-export function GarageControls({ model, color, onStep, onColor }: GarageControlsProps) {
+export function GarageControls({ model, color, onStep, onColor, onTurn }: GarageControlsProps) {
   const swipeFrom = useRef<number | null>(null);
   const car = GARAGE_CARS[model];
   const t = useT();
@@ -51,7 +53,7 @@ export function GarageControls({ model, color, onStep, onColor }: GarageControls
           swipeFrom.current = null;
           if (Math.abs(moved) > SWIPE) onStep(moved < 0 ? 1 : -1);
         }}
-        className="pointer-events-auto absolute left-1/2 top-[22%] z-10 flex -translate-x-1/2 touch-pan-y select-none flex-col items-center gap-1.5 whitespace-nowrap rounded-2xl border border-white/20 bg-asphalt/70 px-5 py-2 text-white backdrop-blur-sm lg:left-auto lg:right-7 lg:top-[29%] lg:w-[215px] lg:translate-x-0 lg:items-start lg:rounded-xl lg:border-l-4 lg:border-l-accent lg:px-4 lg:py-3"
+        className="pointer-events-auto absolute left-1/2 top-[22%] z-10 flex -translate-x-1/2 touch-pan-y select-none flex-col items-center gap-1.5 whitespace-nowrap rounded-2xl border border-white/20 bg-asphalt/70 px-5 py-2 text-white backdrop-blur-sm lg:left-auto lg:right-7 lg:top-[29%] lg:w-[262px] lg:translate-x-0 lg:items-start lg:rounded-xl lg:border-l-4 lg:border-l-accent lg:px-4 lg:py-3"
       >
         <div aria-live="polite">
           <p className="text-center font-display text-[21px] font-bold uppercase leading-none lg:text-left lg:text-[25px]">
@@ -82,6 +84,16 @@ export function GarageControls({ model, color, onStep, onColor }: GarageControls
               style={{ backgroundColor: c.paint }}
             />
           ))}
+          <button
+            type="button"
+            aria-label={t("Turn the car, 360 degrees", "Girar el auto, 360 grados")}
+            onClick={onTurn}
+            data-cursor="link"
+            className="flex h-6 cursor-pointer items-center gap-1 rounded-full border border-white/40 px-2 text-[12px] font-bold hover:border-white hover:bg-accent"
+          >
+            <RotateCw size={13} aria-hidden />
+            360°
+          </button>
         </div>
       </div>
     </>

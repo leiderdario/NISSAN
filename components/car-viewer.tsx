@@ -10,6 +10,7 @@ import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import { Road } from "@/components/road";
 import { Scenery } from "@/components/scenery";
 import { useCarPress, useWobble } from "@/components/car-reactions";
+import { useCarSpin } from "@/components/car-spin";
 import { BrakeEffects, type BrakeState } from "@/components/brake-effects";
 import { GarageControls } from "@/components/garage-controls";
 import { useGarageSwap } from "@/components/garage-swap";
@@ -17,6 +18,7 @@ import { CAR_LENGTH, DRL_INTENSITY, GarageModel } from "@/components/garage-car"
 import { GARAGE_CARS } from "@/data/garage";
 import { registerPress } from "@/lib/alarm-trigger";
 import { brakeDrive } from "@/lib/brake-drive";
+import { fitDistance } from "@/lib/car-fit";
 import { chirp, startAlarm } from "@/lib/car-sounds";
 
 // Intro: the car races straight at the viewer from deep in the scene and stops hard right in front of them.
@@ -44,7 +46,7 @@ const CAR_SCREEN_HEIGHT = 0.6;
 const CAR_SCREEN_WIDTH = 0.94; // limit on narrow phones
 const CAR_BOTTOM = 0.76;
 const CAMERA_HEIGHT = 0.47; // share of the car's height; a low camera makes it look imposing
-const MAX_DRAG = 0.6; // radians the visitor can orbit to each side
+const SPIN_STEP = Math.PI / 2; // radians the 360° button turns the car
 const TOP_VIEW = 0.25; // radians from straight above: dragging up shows the roof
 const TOP_ZOOM = 0.9; // the camera backs off this much more as it rises, so the whole car fits from above
 const ALARM_MAX = 30000; // ms; the alarm switches itself off so it never becomes a chore
@@ -112,11 +114,13 @@ interface CarProps {
   /** the car has stopped in front of the viewer */
   onArrive: () => void;
   garage: Garage;
+  /** the angle the car is turned to, in radians; 0 faces the viewer */
+  spin: React.RefObject<number>;
   /** a model failed to download: go back to the first one */
   onModelError: () => void;
 }
 
-function Car({ controls, isStarted, isAlarmOn, onPress, onArrive, garage, onModelError }: CarProps) {
+function Car({ controls, isStarted, isAlarmOn, onPress, onArrive, garage, spin, onModelError }: CarProps) {
   useGLTF(GARAGE_CARS[0].url); // holds the loader until the first car is here
   const camera = useThree((s) => s.camera) as PerspectiveCamera;
   const size = useThree((s) => s.size);
@@ -124,6 +128,7 @@ function Car({ controls, isStarted, isAlarmOn, onPress, onArrive, garage, onMode
   const lights = useRef<MeshPhysicalMaterial[]>([]);
   const body = useRef<Group>(null);
   const push = useWobble(body);
+  const turntable = useRef<Group>(null);
   // The car leans away from the side the visitor pressed.
   const handlePush = useCallback((event: ThreeEvent<PointerEvent>) => push(event.point.x < 0 ? -1 : 1), [push]);
   const { handlePointerDown } = useCarPress(onPress, handlePush);
@@ -137,6 +142,7 @@ function Car({ controls, isStarted, isAlarmOn, onPress, onArrive, garage, onMode
   const brake = useRef<BrakeState>({ z: -START_DEPTH, velocity: 0, isBraking: false, hasStopped: false });
   const hasMoved = useRef(false); // false when reduced motion skips the drive: no smoke then
   const [shown, markDrawn] = useGarageSwap(garage.model, garage.direction, drive, shadow);
+  useCarSpin(turntable, spin, done, garage.model);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -153,11 +159,14 @@ function Car({ controls, isStarted, isAlarmOn, onPress, onArrive, garage, onMode
   }, [camera, controls, size]);
 
   useFrame((_, delta) => {
-    if (!controls.current || !drive.current || !shadow.current) return;
+    if (!controls.current || !drive.current || !shadow.current || !turntable.current) return;
     if (done.current) {
       // 0 when level with the car, 1 when looking straight down on the roof.
       const rise = 1 - (controls.current.getPolarAngle() - TOP_VIEW) / (Math.PI / 2 - TOP_VIEW);
-      const distance = baseDistance.current * (1 + TOP_ZOOM * MathUtils.clamp(rise, 0, 1));
+      const fromAbove = baseDistance.current * (1 + TOP_ZOOM * MathUtils.clamp(rise, 0, 1));
+      const footprint = { width: CAR_SIZE.width, length: CAR_LENGTH };
+      const sideways = fitDistance(turntable.current.rotation.y, footprint, MathUtils.degToRad(FINAL_FOV / 2), size.width / size.height, CAR_SCREEN_WIDTH);
+      const distance = Math.max(fromAbove, sideways);
       camera.position.sub(controls.current.target).setLength(distance).add(controls.current.target);
       return;
     }
@@ -215,12 +224,15 @@ function Car({ controls, isStarted, isAlarmOn, onPress, onArrive, garage, onMode
       <group ref={drive} onPointerDown={handlePointerDown}>
         {/* Rocks on its springs when pushed; its origin sits on the road. */}
         <group ref={body}>
-          {/* Its own boundaries: a car still downloading must not blank the whole scene. */}
-          <Fallback key={shown} fallback={null} onError={onModelError}>
-            <Suspense fallback={null}>
-              <GarageModel car={GARAGE_CARS[shown]} color={garage.color} isAlarmOn={isAlarmOn} lightsRef={lights} onDrawn={markDrawn} />
-            </Suspense>
-          </Fallback>
+          {/* Inside the springs, so a push still leans the car away from the visitor however it is turned. */}
+          <group ref={turntable}>
+            {/* Its own boundaries: a car still downloading must not blank the whole scene. */}
+            <Fallback key={shown} fallback={null} onError={onModelError}>
+              <Suspense fallback={null}>
+                <GarageModel car={GARAGE_CARS[shown]} color={garage.color} isAlarmOn={isAlarmOn} lightsRef={lights} onDrawn={markDrawn} />
+              </Suspense>
+            </Fallback>
+          </group>
         </group>
       </group>
       <BrakeEffects brake={brake} />
@@ -280,6 +292,10 @@ export function CarViewer({ fallback, isStarted, onReady }: CarViewerProps) {
   const stepModel = useCallback((direction: 1 | -1) => {
     setGarage((g) => ({ ...g, model: (g.model + direction + GARAGE_CARS.length) % GARAGE_CARS.length, direction }));
   }, []);
+  const spin = useRef(0);
+  const turnCar = useCallback(() => {
+    spin.current += SPIN_STEP;
+  }, []);
   const pickColor = useCallback((color: number) => setGarage((g) => ({ ...g, color })), []);
   const showFirstModel = useCallback(() => setGarage((g) => ({ ...g, model: 0 })), []);
   // The other cars download once the first one has arrived, so changing model feels instant.
@@ -334,7 +350,7 @@ export function CarViewer({ fallback, isStarted, onReady }: CarViewerProps) {
           <Suspense fallback={null}>
             <Scenery />
             <Road />
-            <Car controls={controls} isStarted={isStarted} isAlarmOn={isAlarmOn} onPress={handlePress} onArrive={arrive} garage={garage} onModelError={showFirstModel} />
+            <Car controls={controls} isStarted={isStarted} isAlarmOn={isAlarmOn} onPress={handlePress} onArrive={arrive} garage={garage} spin={spin} onModelError={showFirstModel} />
             <SceneReady onReady={onReady} />
           </Suspense>
           {/* Zoom stays off so the mouse wheel keeps scrolling the page. */}
@@ -344,12 +360,13 @@ export function CarViewer({ fallback, isStarted, onReady }: CarViewerProps) {
             enablePan={false}
             minPolarAngle={TOP_VIEW}
             maxPolarAngle={Math.PI / 2}
-            minAzimuthAngle={-MAX_DRAG}
-            maxAzimuthAngle={MAX_DRAG}
+            // Sideways drags turn the car instead (car-spin.ts).
+            minAzimuthAngle={0}
+            maxAzimuthAngle={0}
           />
         </Canvas>
         {/* The garage opens once the car has arrived. */}
-        {isArrived && <GarageControls model={garage.model} color={garage.color} onStep={stepModel} onColor={pickColor} />}
+        {isArrived && <GarageControls model={garage.model} color={garage.color} onStep={stepModel} onColor={pickColor} onTurn={turnCar} />}
         {/* Only exists while the alarm sounds. */}
         {isAlarmOn && (
           <button
