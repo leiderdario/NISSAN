@@ -12,6 +12,7 @@ import { Scenery } from "@/components/scenery";
 import { useCarPress, useWobble } from "@/components/car-reactions";
 import { useCarSpin } from "@/components/car-spin";
 import { BrakeEffects, type BrakeState } from "@/components/brake-effects";
+import { TireTracks } from "@/components/tire-tracks";
 import { GarageControls } from "@/components/garage-controls";
 import { useGarageSwap } from "@/components/garage-swap";
 import { CAR_LENGTH, DRL_INTENSITY, GarageModel } from "@/components/garage-car";
@@ -236,6 +237,7 @@ function Car({ controls, isStarted, isAlarmOn, onPress, onArrive, garage, spin, 
         </group>
       </group>
       <BrakeEffects brake={brake} />
+      <TireTracks drive={drive} turntable={turntable} isParked={done} />
       {/* Soft darkening right under the car, on top of the sun's hard shadow. */}
       <group ref={shadow} visible={false} position-y={0.012}>
         <ContactShadows opacity={0.55} blur={2} scale={9} far={3} />

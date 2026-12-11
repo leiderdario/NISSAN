@@ -3,6 +3,7 @@
 import { useMemo, useRef, type RefObject } from "react";
 import { CanvasTexture, MathUtils, Sprite, SpriteMaterial, Vector3, type Mesh } from "three";
 import { useFrame } from "@react-three/fiber";
+import { AXLES, TRACK } from "@/lib/tire-tracks";
 
 /** Written by the car every frame of its intro; read here. */
 export interface BrakeState {
@@ -15,15 +16,12 @@ export interface BrakeState {
   hasStopped: boolean;
 }
 
-// Where the tires touch the road, in the car's units (it is 5 long).
-const AXLES = [1.45, -1.45];
-const TRACK = 0.86; // half the distance between left and right wheels
 const POOL = 90; // smoke puffs alive at once
 const PUFFS_PER_SECOND = 38;
 const STOP_BURST = 12;
 const SMOKE = "#e6e0d4";
 const SMOKE_OPACITY = 0.38;
-const MARK_WIDTH = 0.26;
+export const MARK_WIDTH = 0.26;
 
 function drawTexture(width: number, height: number, draw: (ctx: CanvasRenderingContext2D) => void) {
   const canvas = document.createElement("canvas");
@@ -46,7 +44,7 @@ function puffTexture() {
 }
 
 /** Rubber streaks, faint where the tires started to lock (the top of the texture) and solid after. */
-function markTexture() {
+export function markTexture() {
   return drawTexture(32, 256, (ctx) => {
     for (let x = 0; x < 32; x += 2) {
       const g = ctx.createLinearGradient(0, 0, 0, 256);
