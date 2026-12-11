@@ -41,7 +41,8 @@ export default function RootLayout({
       <body>
         <SmoothScrollProvider>
           <SiteHeader />
-          <main id="main">{children}</main>
+          {/* Explicit color: browser extensions that recolor <body> made the car cards unreadable. */}
+          <main id="main" className="text-text">{children}</main>
           <SiteFooter />
           <WhatsappButton />
           <CustomCursor />

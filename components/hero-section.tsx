@@ -9,11 +9,11 @@ import { IntroLoader } from "@/components/intro-loader";
 import { Landscape } from "@/components/landscape";
 import { Button } from "@/components/ui/button";
 import { GARAGE_CARS } from "@/data/garage";
-import { NEW_MODELS } from "@/data/vehicles";
 import { useT } from "@/lib/lang";
 import { CTA, HELLO, ROLE, SITE, SMS_URL, whatsappUrl } from "@/lib/site";
 
-const HERO_MODEL = NEW_MODELS[0];
+// Shown only where the 3D car cannot load.
+const HERO_PHOTO = "https://di-enrollment-api.s3.amazonaws.com/nissan/model-row/rogue.png";
 const BIG_TEXT = "pointer-events-none select-none text-center font-serif leading-[0.95]";
 
 // The three.js canvas only exists on the client.
@@ -33,8 +33,8 @@ export function HeroSection({ model }: { model?: string }) {
 
   const photo = (
     <Image
-      src={HERO_MODEL.image}
-      alt={`Nissan ${HERO_MODEL.name}`}
+      src={HERO_PHOTO}
+      alt="Nissan Rogue"
       fill
       priority
       sizes="100vw"

@@ -3,11 +3,11 @@ import { ExternalLink, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { whatsappUrl } from "@/lib/site";
 
-const CARD_BUTTON = "mt-3 h-auto min-h-11 w-full rounded-full border-text-muted bg-bg py-2 text-center text-[14px] normal-case tracking-normal whitespace-normal";
+const CARD_BUTTON = "mt-3 h-auto min-h-11 w-full rounded-full py-2 text-center text-[14px] normal-case tracking-normal whitespace-normal";
 
 export function AskButton({ message, label }: { message: string; label: string }) {
   return (
-    <Button asChild variant="line" size="sm" className={CARD_BUTTON}>
+    <Button asChild variant="whatsapp" size="sm" className={CARD_BUTTON}>
       <a href={whatsappUrl(message)} target="_blank" rel="noopener noreferrer" data-cursor="link">
         <MessageCircle size={16} />
         {label}
@@ -19,7 +19,7 @@ export function AskButton({ message, label }: { message: string; label: string }
 /** A link out to the dealership's own site, where prices live. */
 export function DealerLink({ href, label, className = CARD_BUTTON }: { href: string; label: string; className?: string }) {
   return (
-    <Button asChild variant="line" size="sm" className={className}>
+    <Button asChild variant="primary" size="sm" className={className}>
       <a href={href} target="_blank" rel="noopener noreferrer" data-cursor="link">
         <ExternalLink size={16} />
         {label}
