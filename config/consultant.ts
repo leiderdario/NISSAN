@@ -6,10 +6,10 @@ export const CONSULTANT = {
   name: "Angel Chacón",
   // Foto en public/. Vacío = se muestran tus iniciales.
   photo: "/angel.jpg",
-  // PENDIENTE. Solo dígitos, con código de país. Ejemplo EE. UU.: 15625551234
-  whatsapp: "10000000000",
-  // PENDIENTE. Número para llamar o mandar SMS, como se muestra en pantalla.
-  phone: "(000) 000-0000",
+  // WhatsApp y SMS. Solo dígitos, con código de país.
+  whatsapp: "16267398628",
+  // Número para llamar, como se muestra en pantalla.
+  phone: "(626) 739-8628",
 };
 
 // Horario de ventas publicado en downeynissan.com/contact-us (10 dic 2026).
