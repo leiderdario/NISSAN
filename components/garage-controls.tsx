@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 const SWIPE = 40; // px
 
 const ARROW =
-  "pointer-events-auto absolute top-[57%] z-10 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/40 bg-asphalt/70 text-white backdrop-blur-sm transition-colors hover:border-white hover:bg-accent sm:h-14 sm:w-14";
+  "pointer-events-auto absolute top-[57%] z-[16] flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/40 bg-asphalt/70 text-white backdrop-blur-sm transition-colors hover:border-white hover:bg-accent lg:h-14 lg:w-14 portrait:bottom-[104px] portrait:top-auto portrait:h-11 portrait:w-11 portrait:translate-y-0";
 
 interface GarageControlsProps {
   model: number;
@@ -40,10 +40,10 @@ export function GarageControls({ model, color, onStep, onColor, onTurn }: Garage
 
   return (
     <>
-      <button type="button" aria-label={t("Previous model", "Modelo anterior")} onClick={() => onStep(-1)} data-cursor="link" className={cn(ARROW, "left-2 sm:left-7")}>
+      <button type="button" aria-label={t("Previous model", "Modelo anterior")} onClick={() => onStep(-1)} data-cursor="link" className={cn(ARROW, "left-7 portrait:left-[max(16px,calc(50%-220px))] short:left-[34%]")}>
         <ChevronLeft size={28} aria-hidden />
       </button>
-      <button type="button" aria-label={t("Next model", "Modelo siguiente")} onClick={() => onStep(1)} data-cursor="link" className={cn(ARROW, "right-2 sm:right-7")}>
+      <button type="button" aria-label={t("Next model", "Modelo siguiente")} onClick={() => onStep(1)} data-cursor="link" className={cn(ARROW, "right-7 portrait:right-[max(16px,calc(50%-220px))] short:right-[31%]")}>
         <ChevronRight size={28} aria-hidden />
       </button>
       <div
@@ -53,25 +53,33 @@ export function GarageControls({ model, color, onStep, onColor, onTurn }: Garage
           swipeFrom.current = null;
           if (Math.abs(moved) > SWIPE) onStep(moved < 0 ? 1 : -1);
         }}
-        className="pointer-events-auto absolute left-1/2 top-[22%] z-10 flex -translate-x-1/2 touch-pan-y select-none flex-col items-center gap-1.5 whitespace-nowrap rounded-2xl border border-white/20 bg-asphalt/70 px-5 py-2 text-white backdrop-blur-sm lg:left-auto lg:right-7 lg:top-[29%] lg:w-[262px] lg:translate-x-0 lg:items-start lg:rounded-xl lg:border-l-4 lg:border-l-accent lg:px-4 lg:py-3"
+        className="pointer-events-auto absolute right-7 top-[29%] z-[16] flex w-[262px] touch-pan-y select-none flex-col items-start gap-1.5 whitespace-nowrap rounded-xl border border-l-4 border-white/20 border-l-accent bg-asphalt/70 px-4 py-3 text-white backdrop-blur-sm max-lg:w-[226px] portrait:inset-x-[max(68px,calc(50%-168px))] portrait:bottom-[84px] portrait:top-auto portrait:w-auto portrait:items-stretch portrait:gap-2 portrait:border-l portrait:border-l-white/20 portrait:px-3 portrait:py-2 short:right-3 short:top-[calc(var(--nav-h)+8px)]"
       >
-        <div aria-live="polite">
-          <p className="text-center font-display text-[21px] font-bold uppercase leading-none lg:text-left lg:text-[25px]">
+        <div className="flex w-full items-center justify-between gap-2">
+          <p aria-live="polite" className="font-display text-[21px] font-bold uppercase leading-none lg:text-[25px]">
             Nissan {car.name}
           </p>
-          <p className="mt-1 hidden text-[13px] text-white/75 lg:block">
-            {t(`${car.year} model shown · ask me`, `Modelo ${car.year} · pregúntame`)}
-          </p>
+          <button
+            type="button"
+            aria-label={t("Turn the car, 360 degrees", "Girar el auto, 360 grados")}
+            onClick={onTurn}
+            data-cursor="link"
+            className="flex h-8 cursor-pointer items-center gap-1 rounded-full border border-white/40 px-2.5 text-[12px] font-bold hover:border-white hover:bg-accent"
+          >
+            <RotateCw size={13} aria-hidden />
+            360°
+          </button>
         </div>
-        <div className="flex gap-1.5" aria-hidden>
+        <p className="text-[13px] text-white/75 portrait:hidden short:hidden">{t(`${car.year} model shown · ask me`, `Modelo ${car.year} · pregúntame`)}</p>
+        <div className="flex gap-1.5 portrait:hidden" aria-hidden>
           {GARAGE_CARS.map((c, i) => (
             <span key={c.name} className={cn("h-1 rounded-full transition-all", i === model ? "w-6 bg-accent" : "w-3 bg-white/35")} />
           ))}
         </div>
-        <p className="hidden font-display text-[15px] font-semibold uppercase tracking-wide lg:mt-1.5 lg:block">
+        <p className="mt-1.5 font-display text-[15px] font-semibold uppercase tracking-wide portrait:hidden short:hidden">
           {t(GARAGE_COLORS[color].name, GARAGE_COLORS[color].es)}
         </p>
-        <div className="flex gap-2">
+        <div className="flex gap-2 portrait:justify-between">
           {GARAGE_COLORS.map((c, i) => (
             <button
               key={c.name}
@@ -80,20 +88,10 @@ export function GarageControls({ model, color, onStep, onColor, onTurn }: Garage
               aria-pressed={i === color}
               onClick={() => onColor(i)}
               data-cursor="link"
-              className={cn("h-6 w-6 cursor-pointer rounded-full border-2 transition-transform", i === color ? "scale-110 border-white" : "border-white/30 hover:scale-110")}
+              className={cn("h-8 w-8 cursor-pointer rounded-full border-2 transition-transform", i === color ? "scale-110 border-white" : "border-white/30 hover:scale-110")}
               style={{ backgroundColor: c.paint }}
             />
           ))}
-          <button
-            type="button"
-            aria-label={t("Turn the car, 360 degrees", "Girar el auto, 360 grados")}
-            onClick={onTurn}
-            data-cursor="link"
-            className="flex h-6 cursor-pointer items-center gap-1 rounded-full border border-white/40 px-2 text-[12px] font-bold hover:border-white hover:bg-accent"
-          >
-            <RotateCw size={13} aria-hidden />
-            360°
-          </button>
         </div>
       </div>
     </>

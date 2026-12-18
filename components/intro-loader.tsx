@@ -80,17 +80,26 @@ export function IntroLoader({ isSceneReady, onReveal }: { isSceneReady: boolean;
     document.documentElement.style.overflow = "hidden";
 
     let isCancelled = false;
-    const images = [...document.querySelectorAll<HTMLImageElement>("#top img")];
-    Promise.all([
-      ...images.map((img) => img.decode().catch(() => undefined)), // a broken image must not block the page
-      document.fonts.ready,
-      new Promise((resolve) => setTimeout(resolve, MIN_SHOW)),
-    ]).then(() => !isCancelled && setPageReady(true));
-    const timer = setTimeout(() => setTimeUp(true), MAX_WAIT);
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const start = () => {
+      if (timer !== undefined || document.visibilityState !== "visible") return;
+      const images = [...document.querySelectorAll<HTMLImageElement>("#top img")];
+      Promise.all([
+        ...images.map((img) => img.decode().catch(() => undefined)), // a broken image must not block the page
+        document.fonts.ready,
+        new Promise((resolve) => setTimeout(resolve, MIN_SHOW)),
+      ]).then(() => !isCancelled && setPageReady(true));
+      timer = setTimeout(() => setTimeUp(true), MAX_WAIT);
+    };
+    // A page loaded out of sight (a background tab, the browser preloading it, the visitor in another app)
+    // must not spend the intro unseen: the 3D is paused there while timers keep running.
+    start();
+    document.addEventListener("visibilitychange", start);
 
     return () => {
       isCancelled = true;
       clearTimeout(timer);
+      document.removeEventListener("visibilitychange", start);
       document.documentElement.style.overflow = "";
     };
   }, []);

@@ -47,7 +47,7 @@ export function ContactForm() {
           ))}
         </select>
       </label>
-      <Button type="submit" variant="whatsapp" data-cursor="link">
+      <Button type="submit" variant="whatsapp" data-cursor="link" className="max-sm:px-4">
         <MessageCircle size={18} />
         {t("Send message on WhatsApp", "Enviar mensaje por WhatsApp")}
       </Button>

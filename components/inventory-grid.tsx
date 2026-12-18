@@ -6,6 +6,7 @@ import { DealerLink, SECTION_LINK, SectionHeading } from "@/components/inventory
 import { NEW_MODELS } from "@/data/vehicles";
 import { useT } from "@/lib/lang";
 import { SITE } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
 export function NewInventory() {
   const t = useT();
@@ -23,7 +24,7 @@ export function NewInventory() {
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {NEW_MODELS.map((m) => (
             <article key={m.name} className="flex flex-col rounded-lg border border-border bg-surface p-5">
-              <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-md bg-photo text-text-muted">
+              <div className={cn("relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-md bg-photo text-text-muted", !m.photo && "max-sm:aspect-[5/2]")}>
                 {m.photo ? (
                   <Image src={m.photo} alt={`Nissan ${m.name}`} fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw" className="object-cover" />
                 ) : (

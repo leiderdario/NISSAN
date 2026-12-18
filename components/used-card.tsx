@@ -45,7 +45,7 @@ export function UsedCard({ car }: { car: FeaturedCar }) {
 function PendingCard() {
   const t = useT();
   return (
-    <article className="flex aspect-[4/3] flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-border bg-surface p-5 text-center text-text-muted">
+    <article className="flex aspect-[4/3] max-sm:aspect-[5/2] flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-border bg-surface p-5 text-center text-text-muted">
       <Car size={38} aria-hidden />
       <p className="font-display text-[20px] font-bold uppercase">{t("Featured car coming soon", "Auto destacado próximamente")}</p>
     </article>

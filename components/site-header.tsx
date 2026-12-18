@@ -109,7 +109,7 @@ export function SiteHeader() {
               onClick={() => setLang(lang === "en" ? "es" : "en")}
               aria-label={lang === "en" ? "Cambiar a español" : "Switch to English"}
               data-cursor="link"
-              className="flex h-[34px] cursor-pointer items-center gap-1 rounded-full border border-white/50 px-3 text-[12px] font-bold"
+              className="flex h-10 cursor-pointer items-center gap-1 rounded-full border border-white/50 px-3 text-[12px] font-bold"
             >
               <span className={cn(lang !== "en" && "opacity-50")}>EN</span>
               <span aria-hidden>/</span>
@@ -119,7 +119,7 @@ export function SiteHeader() {
               aria-label="Menu"
               aria-expanded={open}
               onClick={() => setOpen((v) => !v)}
-              className="flex h-[38px] w-[38px] items-center justify-center lg:hidden"
+              className="flex h-11 w-11 items-center justify-center lg:hidden"
             >
               {open ? <X size={20} /> : <Menu size={20} />}
             </button>

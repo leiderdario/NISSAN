@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* A phone held sideways: no height to stack anything. */
+@custom-variant short (@media (orientation: landscape) and (max-height: 500px));
+
 @theme {
   /* ---- Showroom claro ---- */
   --color-bg: #ffffff;
@@ -28,6 +31,41 @@
 :root {
   --nav-h: 78px;
   color-scheme: light;
+}
+@media (max-width: 640px), (max-height: 500px) {
+  :root {
+    --nav-h: 60px;
+  }
+}
+
+/* The hero's stage (on #top). The car's box is set here once; car-viewer.tsx reads it from [data-car-box], so the
+   3D car, the landscape and the text around it always agree. At a height of 77.8cqw the car is 94% wide. */
+.hero-scene {
+  container-type: size;
+  --car-bottom: 76cqh;
+  --car-h: min(60cqh, 41cqw); /* never wider than half the screen, clear of the garage card */
+  --horizon: calc(var(--car-bottom) - 0.47 * var(--car-h));
+  --land: max(32cqh, 16.3cqw); /* the photo's height, never too small to cover the width (it is 6.15:1) */
+  --word-size: min(20cqw, 23cqh);
+  --word-bottom: calc(var(--horizon) - 0.29 * var(--land));
+}
+@media (orientation: portrait) {
+  /* Top to bottom: headline, NISSAN, car, garage controls, buttons. */
+  .hero-scene {
+    --word-size: 22cqw;
+    --car-bottom: calc(100cqh - 184px);
+    --car-h: min(77.8cqw, 100cqh - 184px - var(--nav-h) - 88px - 22cqw);
+    --word-bottom: min(var(--horizon) - 0.56 * var(--land), var(--car-bottom) - var(--car-h) + 2cqw);
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  /* Words on the left, car in the middle, garage controls on the right. */
+  .hero-scene {
+    --word-size: 8.4cqw;
+    --car-bottom: calc(100cqh - 76px);
+    --car-h: min(100cqh - 76px - var(--nav-h) - 6px, 32cqw);
+    --word-bottom: calc(var(--nav-h) + 8px + 0.8 * var(--word-size));
+  }
 }
 
 @layer base {

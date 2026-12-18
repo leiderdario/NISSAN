@@ -53,10 +53,10 @@ export function ContactSection() {
           ))}
         </div>
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-2">
+        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2">
           <div className="relative">
             <SantaHat className="-left-5 -top-8 w-[72px] -scale-x-100 rotate-[-24deg]" />
-            <GiftTag className="-bottom-4 right-4 rotate-6 sm:bottom-auto sm:-top-5" />
+            <GiftTag className="-top-5 right-4 rotate-6 max-sm:hidden" />
             <div className="h-full overflow-hidden rounded-xl bg-bg text-text">
               <h3 className="bg-accent px-6 py-3.5 pl-12 text-[24px] text-white">{t("Send me a message", "Envíame un mensaje")}</h3>
               <div className="p-6">

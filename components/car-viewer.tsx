@@ -41,11 +41,8 @@ const MAX_SPEED_BLUR = 2; // px of motion blur at top speed
 const LIGHTS_ON = 0.25; // share of the drive the daytime lights take to come on
 const SHADOW_FROM = 0.9; // share of the distance after which the floor shadow shows
 
-// Framing, as shares of the screen: the car stands on the road with its base this far down.
-// Mirrored in landscape.tsx (--horizon): change both together.
-const CAR_SCREEN_HEIGHT = 0.6;
-const CAR_SCREEN_WIDTH = 0.94; // limit on narrow phones
-const CAR_BOTTOM = 0.76;
+// Where the car stands on screen is set in globals.css (.hero-scene); this is its widest when turned sideways.
+const CAR_SCREEN_WIDTH = 0.94;
 const CAMERA_HEIGHT = 0.47; // share of the car's height; a low camera makes it look imposing
 const SPIN_STEP = Math.PI / 2; // radians the 360° button turns the car
 const TOP_VIEW = 0.25; // radians from straight above: dragging up shows the roof
@@ -58,17 +55,18 @@ const CAR_SIZE = { width: 2.26, height: 1.87 };
 
 const FULL_SPEED = START_DEPTH / (INTRO_DRIVE * (1 - BRAKE_SHARE / 2)); // road units per second
 
-/** The car's share of the screen height. */
-function carShare(car: { width: number; height: number }, width: number, height: number) {
-  return Math.min(CAR_SCREEN_HEIGHT, (CAR_SCREEN_WIDTH * (width / height) * car.height) / car.width);
+/** The car's height and the place of its base, as shares of the screen height. */
+function carBox(height: number) {
+  const box = document.querySelector<HTMLElement>("[data-car-box]")!;
+  return { share: box.offsetHeight / height, bottom: (box.offsetTop + box.offsetHeight) / height };
 }
 
 /** Puts the camera at a low height looking level down the lane, with the horizon placed on screen. */
 function frameCamera(camera: PerspectiveCamera, width: number, height: number) {
-  const share = carShare(CAR_SIZE, width, height);
+  const { share, bottom } = carBox(height);
   const toFront = CAR_SIZE.height / share / (2 * Math.tan(MathUtils.degToRad(FINAL_FOV / 2)));
   const eye = CAMERA_HEIGHT * CAR_SIZE.height;
-  const horizon = CAR_BOTTOM - CAMERA_HEIGHT * share;
+  const horizon = bottom - CAMERA_HEIGHT * share;
   camera.position.set(0, eye, CAR_LENGTH / 2 + toFront);
   camera.lookAt(0, eye, 0);
   // Shifts the picture so the horizon lands there without tilting the camera.

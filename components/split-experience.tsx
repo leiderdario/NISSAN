@@ -61,7 +61,7 @@ export function SplitExperience() {
 
   return (
     <div ref={containerRef} id="inventory" className="relative w-full bg-bg">
-      <div className="sticky top-[var(--nav-h)] z-40 border-b border-white/10 bg-asphalt/95 px-4 py-3 backdrop-blur-md">
+      <div className="sticky top-[var(--nav-h)] z-40 border-b border-white/10 bg-asphalt/95 px-4 py-3 backdrop-blur-md max-sm:py-2 short:py-1">
         <div className="wrap flex justify-center">
           <div className="inline-flex items-center rounded-full border border-white/15 bg-asphalt-2 p-1">
             {PANELS.map(({ id, icon: Icon }) => (
@@ -128,14 +128,13 @@ function SideSwitch({ active, container, onSwitch }: SideSwitchProps) {
           exit={{ opacity: 0, x: isRight ? 60 : -60 }}
           transition={{ duration: 0.25 }}
           data-cursor="link"
-          // Wide screens: a tab on the screen edge, beside the road. Narrower: a pill at the bottom, clear of it.
+          // Only where there is room beside the road; narrower screens have the sticky tabs above the cars.
           className={cn(
-            "fixed bottom-[22px] z-[390] flex items-center gap-1.5 rounded-full border-2 border-white bg-accent py-2.5 pl-4 pr-4 font-display text-[17px] font-bold uppercase tracking-wide text-white shadow-[0_10px_30px_rgb(0_0_0/0.35)] hover:bg-accent-hover",
-            "min-[1328px]:bottom-auto min-[1328px]:top-[38%] min-[1328px]:w-[38px] min-[1328px]:flex-col min-[1328px]:gap-2.5 min-[1328px]:px-0 min-[1328px]:py-4",
-            isRight ? "right-[86px] min-[1328px]:right-0 min-[1328px]:rounded-l-xl min-[1328px]:rounded-r-none min-[1328px]:border-r-0" : "left-9 flex-row-reverse min-[1328px]:left-0 min-[1328px]:rounded-l-none min-[1328px]:rounded-r-xl min-[1328px]:border-l-0"
+            "fixed top-[38%] z-[390] hidden w-[38px] flex-col items-center gap-2.5 border-2 border-white bg-accent py-4 font-display text-[17px] font-bold uppercase tracking-wide text-white shadow-[0_10px_30px_rgb(0_0_0/0.35)] hover:bg-accent-hover min-[1328px]:flex",
+            isRight ? "right-0 rounded-l-xl border-r-0" : "left-0 rounded-r-xl border-l-0"
           )}
         >
-          <span className="min-[1328px]:rotate-180 min-[1328px]:[writing-mode:vertical-rl]">{t(...LABELS[target.id])}</span>
+          <span className="rotate-180 [writing-mode:vertical-rl]">{t(...LABELS[target.id])}</span>
           <target.Arrow size={20} aria-hidden />
         </motion.button>
       )}
